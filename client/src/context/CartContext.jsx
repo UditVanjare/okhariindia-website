@@ -114,7 +114,10 @@ export const CartProvider = ({ children }) => {
   const freeDeliveryEnabled = Boolean(shippingConfig.freeShippingEnabled);
   const isFreeDelivery = Boolean(freeDeliveryEnabled && subtotalPaise >= shippingConfig.freeShippingThreshold);
   const remainingForFreeDeliveryPaise = Math.max(0, shippingConfig.freeShippingThreshold - subtotalPaise);
-  const freeShippingProgressPercent = Math.min(100, (subtotalPaise / shippingConfig.freeShippingThreshold) * 100);
+  const freeShippingProgressPercent =
+    shippingConfig.freeShippingThreshold > 0
+      ? Math.min(100, Math.round((subtotalPaise / shippingConfig.freeShippingThreshold) * 100))
+      : 100;
   const deliveryChargePaise = totalItems === 0 || isFreeDelivery ? 0 : shippingConfig.deliveryCharge;
   const totalPaise = subtotalPaise + deliveryChargePaise;
 

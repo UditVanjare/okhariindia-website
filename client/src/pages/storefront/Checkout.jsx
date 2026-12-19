@@ -739,7 +739,6 @@ export const Checkout = () => {
                 A confirmation receipt has been sent to{' '}
                 <strong>{confirmedOrder.customer?.email}</strong>.
               </p>
-              <p>Estimated dispatch: Within 24-48 hours via BlueDart / Express Courier.</p>
             </div>
 
             <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">

@@ -51,11 +51,6 @@ export const ProductCard = ({ product }) => {
       >
         {/* Top Badges */}
         <div className="absolute top-3 left-3 z-10 flex flex-col gap-1.5 items-start">
-          {product.isFeatured && (
-            <span className="bg-brand-forest text-brand-cream text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full shadow-sm">
-              Featured
-            </span>
-          )}
           {discountPercent > 0 && (
             <span className="bg-variant-red text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
               {discountPercent}% OFF
@@ -102,7 +97,7 @@ export const ProductCard = ({ product }) => {
 
           {/* Hindi Name subtitle */}
           {product.hindiName && (
-            <p className="font-hindi text-xs text-brand-gold font-medium mt-0.5 line-clamp-1">
+            <p className="font-hindi text-xs text-brand-gold font-medium mt-1.5 pt-0.5 leading-relaxed">
               {product.hindiName}
             </p>
           )}

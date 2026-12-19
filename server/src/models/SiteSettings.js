@@ -75,10 +75,10 @@ const siteSettingsSchema = new mongoose.Schema(
     contact: {
       phone: { type: String, default: '+91 88202 80744' },
       whatsapp: { type: String, default: '+91 88202 80744' },
-      email: { type: String, default: 'care@okhariindia.com' },
+      email: { type: String, default: 'okhariindia@gmail.com' },
       address: {
         type: String,
-        default: 'OKHARIINDIA Heritage Foods Pvt. Ltd., Spice Market Lane, New Delhi, India 110006',
+        default: 'OKHARIINDIA Heritage Foods Pvt. Ltd., Dhamangaon, Betul, Madhya Pradesh, India 460220',
       },
     },
     social: {

@@ -343,7 +343,7 @@ export const Cart = () => {
               {/* Bill Details */}
               <div className="bg-white p-6 rounded-2xl border border-brand-subtle shadow-xs space-y-4">
                 <h4 className="font-serif text-lg font-bold text-brand-forest border-b border-brand-subtle pb-3">
-                  Order Summary (बिल विवरण)
+                  Order Summary
                 </h4>
 
                 <div className="space-y-2.5 text-xs">

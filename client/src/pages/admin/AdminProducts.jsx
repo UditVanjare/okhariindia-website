@@ -99,6 +99,7 @@ export const AdminProducts = () => {
       category: categories[0]?._id || '',
       shortDescription: '',
       description: '',
+      features: ['', '', '', ''],
       ingredients: '',
       howToUse: '',
       storage: 'Store in an airtight container in a cool, dry place.',
@@ -124,7 +125,16 @@ export const AdminProducts = () => {
 
   const openEditModal = (product) => {
     setIsSlugManuallyEdited(true);
-    setEditingProduct({ ...product });
+    setEditingProduct({
+      ...product,
+      features:
+        Array.isArray(product.features) && product.features.length > 0
+          ? product.features
+          : ['', '', '', ''],
+      nutrition: Array.isArray(product.nutrition) ? product.nutrition : [],
+      ingredients: product.ingredients || '',
+      storage: product.storage || '',
+    });
     setIsModalOpen(true);
   };
 
@@ -152,10 +162,20 @@ export const AdminProducts = () => {
 
   const handleSaveProduct = (e) => {
     e.preventDefault();
-    if (editingProduct._id) {
-      updateMutation.mutate({ id: editingProduct._id, data: editingProduct });
+    const cleanedProduct = {
+      ...editingProduct,
+      features: (editingProduct.features || []).map((f) => f.trim()).filter(Boolean),
+      nutrition: (editingProduct.nutrition || [])
+        .map((row) => ({
+          label: (row.label || '').trim(),
+          value: (row.value || '').trim(),
+        }))
+        .filter((row) => row.label && row.value),
+    };
+    if (cleanedProduct._id) {
+      updateMutation.mutate({ id: cleanedProduct._id, data: cleanedProduct });
     } else {
-      createMutation.mutate(editingProduct);
+      createMutation.mutate(cleanedProduct);
     }
   };
 
@@ -518,6 +538,162 @@ export const AdminProducts = () => {
                     required
                     value={editingProduct.description}
                     onChange={(e) => setEditingProduct({ ...editingProduct, description: e.target.value })}
+                    className="w-full p-2.5 rounded-lg border border-gray-200 focus:outline-none"
+                  />
+                </div>
+
+                {/* Key Highlights / Features (Ticked points under Description & Story) */}
+                <div className="p-4 rounded-xl bg-gray-50 border border-gray-100 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <span className="font-bold text-gray-800 block">
+                        Key Highlights (Description &amp; Story — Ticked Features)
+                      </span>
+                      <span className="text-[11px] text-gray-500">
+                        Shown with green checkmarks under the Description &amp; Story tab.
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setEditingProduct({
+                          ...editingProduct,
+                          features: [...(editingProduct.features || []), ''],
+                        })
+                      }
+                      className="text-brand-primary font-semibold flex items-center gap-1 hover:underline shrink-0"
+                    >
+                      <Plus size={14} /> Add Highlight
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {(editingProduct.features || []).map((feat, idx) => (
+                      <div key={idx} className="flex items-center gap-1.5">
+                        <span className="w-5 h-5 rounded-full bg-brand-primary/10 text-brand-primary flex items-center justify-center shrink-0">
+                          <Check size={12} />
+                        </span>
+                        <input
+                          type="text"
+                          placeholder={`Highlight ${idx + 1} (e.g. 100% Pure & Natural)`}
+                          value={feat}
+                          onChange={(e) => {
+                            const updated = [...(editingProduct.features || [])];
+                            updated[idx] = e.target.value;
+                            setEditingProduct({ ...editingProduct, features: updated });
+                          }}
+                          className="flex-1 p-2 text-xs rounded-lg border border-gray-200 bg-white focus:outline-none"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setEditingProduct({
+                              ...editingProduct,
+                              features: (editingProduct.features || []).filter((_, i) => i !== idx),
+                            })
+                          }
+                          className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg"
+                          title="Remove highlight"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Ingredients & Purity */}
+                <div>
+                  <label className="block font-semibold text-gray-700 mb-1">Ingredients &amp; Purity</label>
+                  <textarea
+                    rows={2}
+                    placeholder="e.g. 100% Pure Lakadong Turmeric Rhizomes (Curcumin > 7%)"
+                    value={editingProduct.ingredients || ''}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, ingredients: e.target.value })}
+                    className="w-full p-2.5 rounded-lg border border-gray-200 focus:outline-none"
+                  />
+                </div>
+
+                {/* Nutrition Facts */}
+                <div className="p-4 rounded-xl bg-gray-50 border border-gray-100 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div>
+                      <span className="font-bold text-gray-800 block">Nutrition Facts (per 100g)</span>
+                      <span className="text-[11px] text-gray-500">
+                        Displayed in the Nutrition Facts tab on the product page.
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setEditingProduct({
+                          ...editingProduct,
+                          nutrition: [...(editingProduct.nutrition || []), { label: '', value: '' }],
+                        })
+                      }
+                      className="text-brand-primary font-semibold flex items-center gap-1 hover:underline shrink-0"
+                    >
+                      <Plus size={14} /> Add Nutrition Row
+                    </button>
+                  </div>
+
+                  {(editingProduct.nutrition || []).length === 0 ? (
+                    <p className="text-xs text-gray-400 italic">No nutrition rows added yet.</p>
+                  ) : (
+                    <div className="space-y-2">
+                      {(editingProduct.nutrition || []).map((row, idx) => (
+                        <div key={idx} className="grid grid-cols-12 gap-2 items-center">
+                          <input
+                            type="text"
+                            placeholder="Nutrient (e.g. Energy)"
+                            value={row.label}
+                            onChange={(e) => {
+                              const updated = [...(editingProduct.nutrition || [])];
+                              updated[idx] = { ...updated[idx], label: e.target.value };
+                              setEditingProduct({ ...editingProduct, nutrition: updated });
+                            }}
+                            className="col-span-6 p-2 text-xs rounded-lg border border-gray-200 bg-white focus:outline-none"
+                          />
+                          <input
+                            type="text"
+                            placeholder="Value (e.g. 350 kcal)"
+                            value={row.value}
+                            onChange={(e) => {
+                              const updated = [...(editingProduct.nutrition || [])];
+                              updated[idx] = { ...updated[idx], value: e.target.value };
+                              setEditingProduct({ ...editingProduct, nutrition: updated });
+                            }}
+                            className="col-span-5 p-2 text-xs rounded-lg border border-gray-200 bg-white focus:outline-none"
+                          />
+                          <div className="col-span-1 flex justify-end">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setEditingProduct({
+                                  ...editingProduct,
+                                  nutrition: (editingProduct.nutrition || []).filter((_, i) => i !== idx),
+                                })
+                              }
+                              className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg"
+                              title="Remove nutrition row"
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Storage & Care */}
+                <div>
+                  <label className="block font-semibold text-gray-700 mb-1">Storage &amp; Care</label>
+                  <textarea
+                    rows={2}
+                    placeholder="e.g. Store in an airtight container in a cool, dry place away from direct sunlight."
+                    value={editingProduct.storage || ''}
+                    onChange={(e) => setEditingProduct({ ...editingProduct, storage: e.target.value })}
                     className="w-full p-2.5 rounded-lg border border-gray-200 focus:outline-none"
                   />
                 </div>

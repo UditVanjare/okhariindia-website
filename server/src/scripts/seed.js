@@ -88,8 +88,8 @@ export const seedDatabase = async (force = false) => {
       contact: {
         phone: '+91 88202 80744',
         whatsapp: '+91 88202 80744',
-        email: 'care@okhariindia.com',
-        address: 'OKHARIINDIA Heritage Foods Pvt. Ltd., Spice Market Lane, New Delhi, India 110006',
+        email: 'okhariindia@gmail.com',
+        address: 'OKHARIINDIA Heritage Foods Pvt. Ltd., Dhamangaon, Betul, Madhya Pradesh, India 460220',
       },
       social: {
         instagram: 'https://instagram.com/okhariindia',

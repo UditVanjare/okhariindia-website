@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
-import { Package, Truck, ArrowRight, ExternalLink } from 'lucide-react';
+import { Package, ArrowRight } from 'lucide-react';
 import { fetchMyOrders } from '../../api/orders.js';
 import { formatCurrency } from '../../utils/formatCurrency.js';
 import Skeleton from '../../components/common/Skeleton.jsx';
@@ -98,30 +98,6 @@ export const Orders = () => {
                     </span>
                   </div>
                 </div>
-
-                {/* Tracking bar if available */}
-                {order.tracking?.number && (
-                  <div className="px-5 py-2.5 bg-brand-cream/80 border-b border-brand-subtle flex items-center justify-between text-xs text-brand-forest">
-                    <div className="flex items-center gap-2">
-                      <Truck className="w-4 h-4 text-brand-gold" />
-                      <span>
-                        Dispatched via <strong>{order.tracking.courier}</strong> (AWB:{' '}
-                        <code>{order.tracking.number}</code>)
-                      </span>
-                    </div>
-                    {order.tracking.url && (
-                      <a
-                        href={order.tracking.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-gold hover:underline"
-                      >
-                        <span>Live Tracking</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                  </div>
-                )}
 
                 {/* Items in order */}
                 <div className="p-5 divide-y divide-brand-subtle/50">

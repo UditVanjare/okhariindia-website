@@ -221,7 +221,7 @@ export const ProductDetail = () => {
 
               {/* Hindi Title */}
               {product.hindiName && (
-                <p className="font-hindi text-base sm:text-lg text-brand-gold font-medium mt-1">
+                <p className="font-hindi text-base sm:text-lg text-brand-gold font-medium mt-2 leading-relaxed">
                   {product.hindiName}
                 </p>
               )}

@@ -89,8 +89,8 @@ export const Contact = () => {
                     <strong className="block text-brand-forest font-semibold text-sm">Registered Office</strong>
                     <p className="text-ink-secondary mt-0.5 leading-relaxed">
                       OKHARIINDIA Heritage Foods Pvt. Ltd.,<br />
-                      Spice Market Lane, Khari Baoli,<br />
-                      New Delhi, India 110006
+                      Dhamangaon, Betul,<br />
+                      Madhya Pradesh, India 460220
                     </p>
                   </div>
                 </div>
@@ -116,7 +116,12 @@ export const Contact = () => {
                   </div>
                   <div>
                     <strong className="block text-brand-forest font-semibold text-sm">Email Inquiries</strong>
-                    <p className="text-ink-secondary mt-0.5">care@okhariindia.com</p>
+                    <a
+                      href="mailto:okhariindia@gmail.com"
+                      className="text-ink-secondary hover:text-brand-forest transition-colors mt-0.5 inline-block"
+                    >
+                      okhariindia@gmail.com
+                    </a>
                   </div>
                 </div>
 

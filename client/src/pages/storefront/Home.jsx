@@ -338,100 +338,6 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* 7. Connect & Direct Order via Instagram & WhatsApp */}
-      <section className="py-8 sm:py-10 md:py-12 bg-[#FAF6EE]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {/* Instagram Connect Card */}
-            <div className="bg-white rounded-2xl p-7 sm:p-8 border border-brand-subtle flex flex-col justify-between relative overflow-hidden group hover:shadow-premium transition-all">
-              <div className="space-y-4 relative z-10">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white flex items-center justify-center shadow-xs">
-                  <Instagram className="w-6 h-6" />
-                </div>
-                <div>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-pink-600">
-                    View &amp; Connect
-                  </span>
-                  <h3 className="font-serif text-2xl font-bold text-brand-forest mt-1">
-                    Follow Us on Instagram
-                  </h3>
-                </div>
-                <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                  Watch daily behind-the-scenes farm harvests, traditional stone-grinding videos, authentic Indian kitchen recipes, and new harvest announcements on our Instagram channel.
-                </p>
-                <ul className="text-xs text-brand-forest space-y-1.5 font-medium">
-                  <li>✓ Daily Spice &amp; Harvest Reels</li>
-                  <li>✓ Traditional Kitchen Recipes &amp; Tips</li>
-                  <li>✓ Direct Message Support via Instagram</li>
-                </ul>
-              </div>
-              <div className="mt-6 pt-4 relative z-10">
-                <a
-                  href={instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-gradient-to-r from-pink-600 to-purple-600 hover:brightness-110 text-white text-xs font-semibold px-5 py-3 rounded-lg transition-all shadow-xs"
-                >
-                  <Instagram className="w-4 h-4" />
-                  <span>Open Instagram Channel</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-
-            {/* WhatsApp Connect & Direct Order Card */}
-            <div className="bg-white rounded-2xl p-7 sm:p-8 border border-brand-subtle flex flex-col justify-between relative overflow-hidden group hover:shadow-premium transition-all">
-              <div className="space-y-4 relative z-10">
-                <div className="w-12 h-12 rounded-xl bg-[#25D366] text-white flex items-center justify-center shadow-xs">
-                  <MessageCircle className="w-6 h-6" />
-                </div>
-                <div>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-emerald-700">
-                    Direct WhatsApp Ordering
-                  </span>
-                  <h3 className="font-serif text-2xl font-bold text-brand-forest mt-1">
-                    Order Directly on WhatsApp
-                  </h3>
-                </div>
-                <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                  Prefer ordering through chat? Message our OKHARIINDIA WhatsApp desk directly to place instant orders, request fresh harvest updates, or get personalized recommendations.
-                </p>
-                <ul className="text-xs text-brand-forest space-y-1.5 font-medium">
-                  <li>✓ Instant Direct Order Placement via Chat</li>
-                  <li>✓ Live Order Tracking &amp; Kitchen Support</li>
-                  <li>✓ Exclusive Fresh Batch Alerts</li>
-                </ul>
-              </div>
-              <div className="mt-6 pt-4 relative z-10 flex flex-wrap items-center gap-3">
-                <a
-                  href={directWhatsappOrderUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold px-5 py-3 rounded-lg transition-colors shadow-xs"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Order Now on WhatsApp</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-                {whatsappChannelUrl && (
-                  <a
-                    href={whatsappChannelUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors"
-                  >
-                    <span>Join WhatsApp Channel</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-
       {/* 10. Quick Enquiry / "Let's Connect" Form */}
       <section className="py-8 sm:py-10 md:py-12 bg-brand-cream border-t border-brand-subtle">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -539,6 +445,92 @@ export const Home = () => {
                 </div>
               </form>
             )}
+          </div>
+        </div>
+      </section>
+
+      {/* Connect & Direct Order via Instagram & WhatsApp */}
+      <section className="py-5 sm:py-6 bg-[#FAF6EE] border-t border-brand-subtle">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+            {/* Instagram Connect Card */}
+            <div className="bg-white rounded-xl p-4 sm:p-5 border border-brand-subtle flex flex-col justify-between gap-3.5 hover:shadow-premium transition-all">
+              <div className="space-y-2">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white flex items-center justify-center shadow-xs shrink-0">
+                    <Instagram className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-pink-600 block">
+                      View &amp; Connect
+                    </span>
+                    <h3 className="font-serif text-lg sm:text-xl font-bold text-brand-forest leading-tight">
+                      Follow Us on Instagram
+                    </h3>
+                  </div>
+                </div>
+                <p className="text-xs text-ink-secondary leading-relaxed">
+                  Watch daily farm harvests, stone-grinding reels, kitchen recipes, and new batch updates.
+                </p>
+              </div>
+              <div>
+                <a
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 bg-gradient-to-r from-pink-600 to-purple-600 hover:brightness-110 text-white text-xs font-semibold px-4 py-2 rounded-lg transition-all shadow-xs"
+                >
+                  <Instagram className="w-3.5 h-3.5" />
+                  <span>Open Instagram Channel</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+
+            {/* WhatsApp Connect & Direct Order Card */}
+            <div className="bg-white rounded-xl p-4 sm:p-5 border border-brand-subtle flex flex-col justify-between gap-3.5 hover:shadow-premium transition-all">
+              <div className="space-y-2">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-[#25D366] text-white flex items-center justify-center shadow-xs shrink-0">
+                    <MessageCircle className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-700 block">
+                      Direct WhatsApp Ordering
+                    </span>
+                    <h3 className="font-serif text-lg sm:text-xl font-bold text-brand-forest leading-tight">
+                      Order Directly on WhatsApp
+                    </h3>
+                  </div>
+                </div>
+                <p className="text-xs text-ink-secondary leading-relaxed">
+                  Message our WhatsApp desk directly for instant orders, live tracking, and fresh batch alerts.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={directWhatsappOrderUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold px-4 py-2 rounded-lg transition-colors shadow-xs"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>Order Now on WhatsApp</span>
+                  <ArrowRight className="w-3 h-3" />
+                </a>
+                {whatsappChannelUrl && (
+                  <a
+                    href={whatsappChannelUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors"
+                  >
+                    <span>Join Channel</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </section>

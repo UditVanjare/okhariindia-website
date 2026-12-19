@@ -259,7 +259,7 @@ export const AdminOrders = () => {
                       OKHARIINDIA Heritage Foods
                     </h2>
                     <p className="text-gray-500 text-[11px] mt-0.5">
-                      Khari Baoli, New Delhi, India 110006<br />
+                      Dhamangaon, Betul, Madhya Pradesh, India 460220<br />
                       FSSAI Lic. No: <strong>10023011000123</strong><br />
                       GSTIN: 07AAAAA0000A1Z5
                     </p>

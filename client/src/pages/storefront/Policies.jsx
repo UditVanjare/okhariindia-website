@@ -46,7 +46,7 @@ export const Policies = () => {
           </p>
           <h3 className="font-serif text-lg font-bold text-brand-forest mt-4">1. Damaged or Tampered Shipments</h3>
           <p>
-            If your package arrives physically damaged, punctured, or tampered with in transit, please take a photograph and notify our care team within 48 hours of delivery at <strong>care@okhariindia.com</strong> or WhatsApp <strong>+91 88202 80744</strong>.
+            If your package arrives physically damaged, punctured, or tampered with in transit, please take a photograph and notify our care team within 48 hours of delivery at <strong>okhariindia@gmail.com</strong> or WhatsApp <strong>+91 88202 80744</strong>.
           </p>
           <p>
             Upon quick verification, we will immediately initiate an express free replacement dispatch or issue a 100% full refund to your original payment method.
@@ -99,7 +99,7 @@ export const Policies = () => {
           </p>
           <h3 className="font-serif text-lg font-bold text-brand-forest mt-4">3. Governing Law</h3>
           <p>
-            These terms are governed by and construed in accordance with the laws of India. Any disputes arising shall be subject to the exclusive jurisdiction of the courts of New Delhi.
+            These terms are governed by and construed in accordance with the laws of India. Any disputes arising shall be subject to the exclusive jurisdiction of the courts of Betul, Madhya Pradesh.
           </p>
         </div>
       ),
