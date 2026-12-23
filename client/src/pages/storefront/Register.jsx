@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { Lock, Mail, User, Phone, ArrowRight, Loader2 } from 'lucide-react';
+import { Loader2, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
+import AuthSplitLayout from '../../components/common/AuthSplitLayout.jsx';
+import GoogleAuthButton from '../../components/common/GoogleAuthButton.jsx';
 
 export const Register = () => {
   const navigate = useNavigate();
@@ -16,6 +18,7 @@ export const Register = () => {
     phone: '',
     password: '',
   });
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -44,128 +47,167 @@ export const Register = () => {
   return (
     <>
       <Helmet>
-        <title>Create Customer Account — OKHARIINDIA</title>
+        <title>Create new account — OKHARIINDIA</title>
       </Helmet>
 
-      <div className="min-h-[75vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full bg-white p-8 sm:p-10 rounded-2xl border border-brand-subtle shadow-md space-y-6">
-          <div className="text-center space-y-1">
-            <span className="font-serif text-2xl font-bold text-brand-forest">
-              OKHARI<span className="text-brand-gold">INDIA</span>
-            </span>
-            <h2 className="font-serif text-xl font-bold text-ink-primary pt-2">
-              Join The Harvest Circle
-            </h2>
-            <p className="text-xs text-ink-secondary">
-              Create an account for one-click orders, delivery tracking, and address management.
-            </p>
+      <AuthSplitLayout
+        panelHeading="Pure harvests for your kitchen, delivered fresh"
+        panelSubtitle="Join OKHARIINDIA to enjoy stone-ground spices from Betul, saved addresses, and instant checkout."
+        formTitle="Create new account"
+      >
+        {errorMsg && (
+          <div
+            role="alert"
+            aria-live="assertive"
+            className="p-3 bg-red-50 text-red-700 text-xs rounded-md border border-red-200"
+          >
+            {errorMsg}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label
+              htmlFor="register-name"
+              className="block text-xs font-medium text-ink-secondary mb-1.5"
+            >
+              Name <span aria-hidden="true" className="text-red-600">*</span>
+            </label>
+            <input
+              id="register-name"
+              name="name"
+              type="text"
+              required
+              minLength={2}
+              autoComplete="name"
+              enterKeyHint="next"
+              value={formData.name}
+              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm rounded-md border border-gray-300 bg-white text-ink-primary focus:border-brand-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest transition-colors"
+            />
           </div>
 
-          {errorMsg && (
-            <div className="p-3 bg-red-50 text-red-700 text-xs rounded-lg border border-red-200">
-              {errorMsg}
-            </div>
-          )}
+          <div>
+            <label
+              htmlFor="register-email"
+              className="block text-xs font-medium text-ink-secondary mb-1.5"
+            >
+              Email Address <span aria-hidden="true" className="text-red-600">*</span>
+            </label>
+            <input
+              id="register-email"
+              name="email"
+              type="email"
+              required
+              autoComplete="email"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              enterKeyHint="next"
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm rounded-md border border-gray-300 bg-white text-ink-primary focus:border-brand-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest transition-colors"
+            />
+          </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-ink-primary mb-1">
-                Full Name *
-              </label>
-              <div className="relative">
-                <input
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="e.g. Aditi Sharma"
-                  className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-lg border border-brand-subtle focus:ring-1 focus:ring-brand-gold focus:outline-none"
-                />
-                <User className="w-4 h-4 text-ink-secondary absolute left-3 top-3 pointer-events-none" />
-              </div>
-            </div>
+          <div>
+            <label
+              htmlFor="register-phone"
+              className="block text-xs font-medium text-ink-secondary mb-1.5"
+            >
+              Mobile Number <span className="text-[11px] opacity-75">(Optional)</span>
+            </label>
+            <input
+              id="register-phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              enterKeyHint="next"
+              value={formData.phone}
+              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm rounded-md border border-gray-300 bg-white text-ink-primary focus:border-brand-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest transition-colors"
+            />
+          </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-ink-primary mb-1">
-                Email Address *
-              </label>
-              <div className="relative">
-                <input
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="aditi@example.com"
-                  className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-lg border border-brand-subtle focus:ring-1 focus:ring-brand-gold focus:outline-none"
-                />
-                <Mail className="w-4 h-4 text-ink-secondary absolute left-3 top-3 pointer-events-none" />
-              </div>
+          <div>
+            <label
+              htmlFor="register-password"
+              className="block text-xs font-medium text-ink-secondary mb-1.5"
+            >
+              Password <span className="text-[11px] opacity-75">(Min. 8 chars)</span>{' '}
+              <span aria-hidden="true" className="text-red-600">*</span>
+            </label>
+            <div className="relative flex items-center">
+              <input
+                id="register-password"
+                name="password"
+                type={showPassword ? 'text' : 'password'}
+                required
+                minLength={8}
+                autoComplete="new-password"
+                enterKeyHint="done"
+                value={formData.password}
+                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                className="w-full min-h-[44px] pl-3.5 pr-10 py-2.5 text-base sm:text-sm rounded-md border border-gray-300 bg-white text-ink-primary focus:border-brand-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-forest transition-colors"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                aria-pressed={showPassword}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute right-2 p-1.5 text-ink-secondary hover:text-brand-forest rounded cursor-pointer"
+              >
+                {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
             </div>
+          </div>
 
-            <div>
-              <label className="block text-xs font-semibold text-ink-primary mb-1">
-                Mobile Number
-              </label>
-              <div className="relative">
-                <input
-                  type="tel"
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="+91 89895 25595"
-                  className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-lg border border-brand-subtle focus:ring-1 focus:ring-brand-gold focus:outline-none"
-                />
-                <Phone className="w-4 h-4 text-ink-secondary absolute left-3 top-3 pointer-events-none" />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-ink-primary mb-1">
-                Create Password (Min. 8 characters) *
-              </label>
-              <div className="relative">
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  value={formData.password}
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  placeholder="••••••••"
-                  className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-lg border border-brand-subtle focus:ring-1 focus:ring-brand-gold focus:outline-none"
-                />
-                <Lock className="w-4 h-4 text-ink-secondary absolute left-3 top-3 pointer-events-none" />
-              </div>
-            </div>
-
+          <div className="pt-2 flex justify-center">
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-brand-forest hover:bg-brand-forest-dark text-brand-cream text-xs font-semibold py-3 px-4 rounded-lg flex items-center justify-center space-x-2 transition-all shadow-md active:scale-98 disabled:opacity-50"
+              className="min-w-[160px] min-h-[44px] bg-brand-forest hover:bg-brand-forest-dark text-white text-xs font-bold uppercase tracking-wider px-8 py-3 rounded-md transition-all shadow-sm cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-2"
             >
-              {loading ? (
-                <Loader2 className="w-4 h-4 animate-spin" />
-              ) : (
-                <>
-                  <span>Create Account</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
-              )}
+              {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Sign Up'}
             </button>
-          </form>
-
-          <div className="text-center text-xs text-ink-secondary pt-2 border-t border-brand-subtle">
-            Already have an account?{' '}
-            <Link
-              to={`/login?redirect=${encodeURIComponent(redirect)}`}
-              className="text-brand-gold hover:underline font-semibold"
-            >
-              Sign In
-            </Link>
           </div>
+        </form>
+
+        <div className="relative flex items-center justify-center">
+          <div className="border-t border-gray-200 w-full" />
+          <span className="bg-white px-3 text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
+            or
+          </span>
+          <div className="border-t border-gray-200 w-full" />
         </div>
-      </div>
+
+        <GoogleAuthButton
+          label="Continue with Google"
+          disabled={loading}
+          onError={setErrorMsg}
+          onSuccess={() => navigate(redirect)}
+        />
+
+        <p className="text-[11px] text-center text-ink-secondary leading-relaxed">
+          By registering, you agree to the{' '}
+          <Link to="/policies/terms" className="text-brand-forest font-semibold underline">
+            Terms and Conditions
+          </Link>
+        </p>
+
+        <p className="text-xs sm:text-sm text-center text-ink-primary">
+          Already registered?{' '}
+          <Link
+            to={`/login?redirect=${encodeURIComponent(redirect)}`}
+            className="text-brand-forest font-semibold hover:text-brand-gold underline"
+          >
+            Login
+          </Link>
+        </p>
+      </AuthSplitLayout>
     </>
   );
 };
 
 export default Register;
-

@@ -1,6 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
-  <circle cx="50" cy="50" r="48" fill="#1B3B2B" stroke="#C59B43" stroke-width="4"/>
-  <path d="M50 20C38 32 32 45 32 58C32 68 40 76 50 76C60 76 68 68 68 58C68 45 62 32 50 20Z" fill="#C59B43"/>
-  <path d="M50 35V65M42 50L58 50" stroke="#FAF6EE" stroke-width="3" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="ringGrad" x1="15" y1="10" x2="85" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#D7DFE2" />
+      <stop offset="100%" stop-color="#8A999E" />
+    </linearGradient>
+    <linearGradient id="bowlGrad" x1="25" y1="45" x2="75" y2="85" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F7F8" />
+      <stop offset="60%" stop-color="#B9C4C8" />
+      <stop offset="100%" stop-color="#6F7E82" />
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="#1B3B2B" />
+  <!-- Thick O Ring -->
+  <circle cx="50" cy="50" r="35" stroke="url(#ringGrad)" stroke-width="11" />
+  <!-- Pestle tilted top-right -->
+  <path d="M47 54 L63 29 C65 25.5 69.5 26 71 28.5 C72.5 31 71.5 34.5 68.5 37 L55 56 Z" fill="url(#bowlGrad)" stroke="#1B3B2B" stroke-width="2" stroke-linejoin="round" />
+  <!-- Mortar Rim & Bowl -->
+  <rect x="27" y="49" width="46" height="6" rx="3" fill="url(#ringGrad)" stroke="#1B3B2B" stroke-width="2" />
+  <path d="M30 55 C30 68 38 75 50 75 C62 75 70 68 70 55 Z" fill="url(#bowlGrad)" stroke="#1B3B2B" stroke-width="2" stroke-linejoin="round" />
+  <rect x="38" y="74" width="24" height="5" rx="2.5" fill="url(#ringGrad)" stroke="#1B3B2B" stroke-width="1.5" />
 </svg>
-

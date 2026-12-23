@@ -107,7 +107,6 @@ export const Home = () => {
             badge="Categories"
             title="Explore Our Pure Harvest"
             hindiTitle="शुद्ध और प्राकृतिक संग्रह"
-            subtitle="Carefully nurtured, hand-selected ingredients delivered straight from native Indian farms."
             linkTo="/shop"
             linkLabel="View All Products"
           />
@@ -121,7 +120,7 @@ export const Home = () => {
               >
                 {/* 1. Category Image occupying 100% of the card area */}
                 <img
-                  src={cat.image?.url || 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80'}
+                  src={cat.image?.url || '/images/story-betul-spices.jpg'}
                   alt={cat.name}
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
                   loading="lazy"

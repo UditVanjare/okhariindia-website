@@ -18,6 +18,7 @@ import {
 } from '../../api/admin.js';
 import { formatCurrency } from '../../utils/formatCurrency.js';
 import Skeleton from '../../components/common/Skeleton.jsx';
+import BrandLogo from '../../components/common/BrandLogo.jsx';
 
 export const AdminOrders = () => {
   const queryClient = useQueryClient();
@@ -255,9 +256,9 @@ export const AdminOrders = () => {
                 {/* Print Invoice Header */}
                 <div className="border-b border-gray-200 pb-4 flex justify-between items-start">
                   <div>
-                    <h2 className="font-serif text-xl font-bold text-brand-forest">
-                      OKHARIINDIA
-                    </h2>
+                    <div className="mb-1">
+                      <BrandLogo variant="light" size="sm" />
+                    </div>
                     <p className="text-gray-500 text-[11px] mt-0.5">
                       236 P.H. No. 72, House No. 189 to End,<br />
                       Dhamangaon, Betul, Madhya Pradesh - 460220<br />

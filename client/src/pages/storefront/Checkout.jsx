@@ -357,7 +357,7 @@ export const Checkout = () => {
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="aditi@example.com"
+                      placeholder="you@example.com"
                       className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-brand-subtle focus:ring-1 focus:ring-brand-gold focus:outline-none"
                     />
                   </div>

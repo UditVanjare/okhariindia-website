@@ -64,7 +64,7 @@ export const ProductCard = ({ product }) => {
 
         {/* Product Pack Photo */}
         <img
-          src={product.images?.[0]?.url || 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80'}
+          src={product.images?.[0]?.url || '/images/story-betul-spices.jpg'}
           alt={product.name}
           loading="lazy"
           className="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-500"

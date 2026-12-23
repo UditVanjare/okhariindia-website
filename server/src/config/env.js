@@ -22,5 +22,10 @@ export const ENV = {
   RAZORPAY_WEBHOOK_SECRET: process.env.RAZORPAY_WEBHOOK_SECRET || 'rzp_test_webhook_secret',
   ADMIN_EMAIL: process.env.ADMIN_EMAIL || 'admin@okhariindia.com',
   ADMIN_PASSWORD: process.env.ADMIN_PASSWORD || 'Admin@Okhari2026',
+  CLOUDINARY_CLOUD_NAME: process.env.CLOUDINARY_CLOUD_NAME || '',
+  CLOUDINARY_API_KEY: process.env.CLOUDINARY_API_KEY || '',
+  CLOUDINARY_API_SECRET: process.env.CLOUDINARY_API_SECRET || '',
+  CLOUDINARY_FOLDER: process.env.CLOUDINARY_FOLDER || 'okhariindia',
+  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || '',
 };
 

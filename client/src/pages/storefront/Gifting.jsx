@@ -78,7 +78,7 @@ export const Gifting = () => {
           <div className="bg-white rounded-2xl border border-brand-subtle overflow-hidden shadow-xs hover:shadow-premium transition-all">
             <div className="aspect-4/3 overflow-hidden bg-brand-cream">
               <img
-                src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80"
+                src="/images/story-betul-spices.jpg"
                 alt="The Royal Shahi Wooden Spice Box"
                 className="w-full h-full object-cover"
               />
@@ -102,7 +102,7 @@ export const Gifting = () => {
           <div className="bg-white rounded-2xl border border-brand-subtle overflow-hidden shadow-xs hover:shadow-premium transition-all">
             <div className="aspect-4/3 overflow-hidden bg-brand-cream">
               <img
-                src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80"
+                src="/images/bg_meghalaya.jpg"
                 alt="Festive Wellness & Makhana Hamper"
                 className="w-full h-full object-cover"
               />
@@ -126,7 +126,7 @@ export const Gifting = () => {
           <div className="bg-white rounded-2xl border border-brand-subtle overflow-hidden shadow-xs hover:shadow-premium transition-all">
             <div className="aspect-4/3 overflow-hidden bg-brand-cream">
               <img
-                src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80"
+                src="/images/bg_kashmir.jpg"
                 alt="Executive Leadership Hamper"
                 className="w-full h-full object-cover"
               />

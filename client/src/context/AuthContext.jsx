@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { fetchCurrentUser, loginUser, registerUser, logoutUser, addAddress as apiAddAddress, deleteAddress as apiDeleteAddress } from '../api/auth.js';
+import { fetchCurrentUser, loginUser, googleAuthUser, registerUser, logoutUser, addAddress as apiAddAddress, deleteAddress as apiDeleteAddress } from '../api/auth.js';
 
 const AuthContext = createContext(null);
 
@@ -28,6 +28,14 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (credentials) => {
     const res = await loginUser(credentials);
+    if (res?.success && res.data) {
+      setUser(res.data);
+    }
+    return res;
+  };
+
+  const loginWithGoogle = async (payload) => {
+    const res = await googleAuthUser(payload);
     if (res?.success && res.data) {
       setUser(res.data);
     }
@@ -77,6 +85,7 @@ export const AuthProvider = ({ children }) => {
         isAuthenticated,
         isAdmin,
         login,
+        loginWithGoogle,
         register,
         logout,
         reloadUser,

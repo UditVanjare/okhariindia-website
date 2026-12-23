@@ -207,7 +207,7 @@ export const NavbarSearch = ({ autoFocus = false, onSelect }) => {
                       <img
                         src={
                           product.images?.[0]?.url ||
-                          'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=100&q=80'
+                          '/images/story-betul-spices.jpg'
                         }
                         alt={product.name}
                         className="w-10 h-10 object-contain rounded-md bg-brand-cream p-1 border border-brand-subtle flex-shrink-0"

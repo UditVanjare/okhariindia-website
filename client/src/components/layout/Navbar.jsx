@@ -9,6 +9,8 @@ import {
   ChevronDown,
   Sparkles,
   LogOut,
+  LogIn,
+  UserPlus,
   LayoutDashboard,
   Package,
 } from 'lucide-react';
@@ -16,6 +18,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { useCart } from '../../context/CartContext.jsx';
 import { fetchPublicSettings } from '../../api/settings.js';
 import NavbarSearch from './NavbarSearch.jsx';
+import BrandLogo from '../common/BrandLogo.jsx';
 
 export const Navbar = () => {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
@@ -113,13 +116,8 @@ export const Navbar = () => {
             {/* Left Cluster: Brand Logo, Search Bar, and Desktop Navigation */}
             <div className="flex items-center gap-4 sm:gap-6 xl:gap-8 flex-1 mr-4">
               {/* Brand Logo & Tagline */}
-              <Link to="/" className="flex flex-col items-start shrink-0 group py-0.5">
-                <span className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-brand-forest group-hover:text-brand-forest-dark transition-colors leading-none">
-                  OKHARI<span className="text-brand-gold">INDIA</span>
-                </span>
-                <span className="font-hindi text-[11px] sm:text-xs text-brand-gold font-semibold tracking-wider mt-1 whitespace-nowrap">
-                  हमारे खेतों से आपके घर तक
-                </span>
+              <Link to="/" className="shrink-0 group py-0.5 block" aria-label="Okhariindia Home">
+                <BrandLogo variant="light" size="md" showTagline />
               </Link>
 
               {/* Real Interactive Search Bar on Navbar (Right from Logo) */}
@@ -188,101 +186,94 @@ export const Navbar = () => {
                 <Search className="w-5 h-5" />
               </button>
 
-              {/* User Account Menu */}
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
-                  className="p-2 rounded-full text-brand-forest hover:bg-brand-cream-alt transition-colors flex items-center gap-1"
-                  aria-label="Account menu"
-                >
-                  <User className="w-5 h-5" />
-                  {isAuthenticated && (
+              {/* User Account Menu when logged in, Login / Signup button when logged out */}
+              {isAuthenticated ? (
+                <div className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setIsUserDropdownOpen(!isUserDropdownOpen)}
+                    className="p-2 rounded-full text-brand-forest hover:bg-brand-cream-alt transition-colors flex items-center gap-1"
+                    aria-label="Account menu"
+                  >
+                    <User className="w-5 h-5" />
                     <span className="hidden md:inline-block text-xs font-semibold max-w-[80px] truncate">
                       {user.name.split(' ')[0]}
                     </span>
-                  )}
-                </button>
+                  </button>
 
-                {isUserDropdownOpen && (
-                  <div
-                    className="absolute right-0 top-full mt-2 w-56 bg-white rounded-xl shadow-premium border border-brand-subtle py-2 z-50 animate-in fade-in slide-in-from-top-1"
-                    onMouseLeave={() => setIsUserDropdownOpen(false)}
-                  >
-                    {isAuthenticated ? (
-                      <>
-                        <div className="px-4 py-2 border-b border-brand-subtle/70">
-                          <p className="text-xs font-bold text-brand-forest truncate">{user.name}</p>
-                          <p className="text-[11px] text-ink-secondary truncate">{user.email}</p>
-                          {isAdmin && (
-                            <span className="mt-1 inline-block text-[10px] font-bold uppercase tracking-wider text-white bg-brand-forest px-2 py-0.5 rounded">
-                              Admin
-                            </span>
-                          )}
-                        </div>
-
+                  {isUserDropdownOpen && (
+                    <div
+                      className="absolute right-0 top-full mt-2 w-56 bg-white rounded-xl shadow-premium border border-brand-subtle py-2 z-50 animate-in fade-in slide-in-from-top-1"
+                      onMouseLeave={() => setIsUserDropdownOpen(false)}
+                    >
+                      <div className="px-4 py-2 border-b border-brand-subtle/70">
+                        <p className="text-xs font-bold text-brand-forest truncate">{user.name}</p>
+                        <p className="text-[11px] text-ink-secondary truncate">{user.email}</p>
                         {isAdmin && (
-                          <Link
-                            to="/admin"
-                            onClick={() => setIsUserDropdownOpen(false)}
-                            className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-brand-gold hover:bg-brand-cream transition-colors"
-                          >
-                            <LayoutDashboard className="w-4 h-4" />
-                            <span>Admin Portal</span>
-                          </Link>
+                          <span className="mt-1 inline-block text-[10px] font-bold uppercase tracking-wider text-white bg-brand-forest px-2 py-0.5 rounded">
+                            Admin
+                          </span>
                         )}
+                      </div>
 
+                      {isAdmin && (
                         <Link
-                          to="/account/orders"
+                          to="/admin"
                           onClick={() => setIsUserDropdownOpen(false)}
-                          className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-ink-primary hover:bg-brand-cream transition-colors"
+                          className="flex items-center gap-2 px-4 py-2 text-xs font-semibold text-brand-gold hover:bg-brand-cream transition-colors"
                         >
-                          <Package className="w-4 h-4 text-ink-secondary" />
-                          <span>My Orders</span>
+                          <LayoutDashboard className="w-4 h-4" />
+                          <span>Admin Portal</span>
                         </Link>
+                      )}
 
-                        <Link
-                          to="/account"
-                          onClick={() => setIsUserDropdownOpen(false)}
-                          className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-ink-primary hover:bg-brand-cream transition-colors"
-                        >
-                          <User className="w-4 h-4 text-ink-secondary" />
-                          <span>Profile & Addresses</span>
-                        </Link>
+                      <Link
+                        to="/account/orders"
+                        onClick={() => setIsUserDropdownOpen(false)}
+                        className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-ink-primary hover:bg-brand-cream transition-colors"
+                      >
+                        <Package className="w-4 h-4 text-ink-secondary" />
+                        <span>My Orders</span>
+                      </Link>
 
-                        <button
-                          type="button"
-                          onClick={handleLogout}
-                          className="w-full text-left flex items-center gap-2 px-4 py-2 text-xs font-medium text-red-600 hover:bg-red-50 transition-colors border-t border-brand-subtle/50 mt-1"
-                        >
-                          <LogOut className="w-4 h-4" />
-                          <span>Sign Out</span>
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <div className="px-4 py-2 text-xs text-ink-secondary border-b border-brand-subtle/60">
-                          Welcome to OKHARIINDIA
-                        </div>
-                        <Link
-                          to="/login"
-                          onClick={() => setIsUserDropdownOpen(false)}
-                          className="block px-4 py-2 text-xs font-semibold text-brand-forest hover:bg-brand-cream transition-colors"
-                        >
-                          Sign In
-                        </Link>
-                        <Link
-                          to="/register"
-                          onClick={() => setIsUserDropdownOpen(false)}
-                          className="block px-4 py-2 text-xs font-semibold text-brand-gold hover:bg-brand-cream transition-colors"
-                        >
-                          Create Account
-                        </Link>
-                      </>
-                    )}
-                  </div>
-                )}
-              </div>
+                      <Link
+                        to="/account"
+                        onClick={() => setIsUserDropdownOpen(false)}
+                        className="flex items-center gap-2 px-4 py-2 text-xs font-medium text-ink-primary hover:bg-brand-cream transition-colors"
+                      >
+                        <User className="w-4 h-4 text-ink-secondary" />
+                        <span>Profile &amp; Addresses</span>
+                      </Link>
+
+                      <button
+                        type="button"
+                        onClick={handleLogout}
+                        className="w-full text-left flex items-center gap-2 px-4 py-2 text-xs font-medium text-red-600 hover:bg-red-50 transition-colors border-t border-brand-subtle/50 mt-1"
+                      >
+                        <LogOut className="w-4 h-4" />
+                        <span>Sign Out</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  <Link
+                    to="/login"
+                    className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-brand-forest/35 bg-white hover:bg-brand-cream-alt hover:border-brand-forest text-brand-forest text-[11px] sm:text-xs font-semibold transition-all shadow-2xs whitespace-nowrap"
+                  >
+                    <LogIn className="w-3.5 h-3.5 hidden sm:inline-block" aria-hidden="true" />
+                    <span>Login</span>
+                  </Link>
+                  <Link
+                    to="/register"
+                    className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-brand-forest hover:bg-brand-forest-dark text-brand-cream border border-brand-forest text-[11px] sm:text-xs font-bold transition-all shadow-xs hover:shadow-sm whitespace-nowrap"
+                  >
+                    <UserPlus className="w-3.5 h-3.5 text-brand-gold hidden sm:inline-block" aria-hidden="true" />
+                    <span>Sign Up</span>
+                  </Link>
+                </div>
+              )}
 
               {/* Clickable Cart with Name on Right side (navigates to full-screen /cart window) */}
               <Link
@@ -328,9 +319,9 @@ export const Navbar = () => {
               <Link
                 to="/"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="font-serif text-xl font-bold text-brand-forest"
+                aria-label="Okhariindia Home"
               >
-                OKHARI<span className="text-brand-gold">INDIA</span>
+                <BrandLogo variant="light" size="sm" />
               </Link>
               <button
                 type="button"
@@ -445,14 +436,14 @@ export const Navbar = () => {
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="text-center py-2 text-xs font-semibold border border-brand-forest text-brand-forest rounded-lg"
                   >
-                    Sign In
+                    Login
                   </Link>
                   <Link
                     to="/register"
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="text-center py-2 text-xs font-semibold bg-brand-forest text-brand-cream rounded-lg"
                   >
-                    Register
+                    Signup
                   </Link>
                 </div>
               )}

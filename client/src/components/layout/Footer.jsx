@@ -9,6 +9,7 @@ import {
   SECONDARY_PHONE_NUMBER,
   buildWhatsAppOrderUrl,
 } from '../../utils/social.js';
+import BrandLogo from '../common/BrandLogo.jsx';
 
 export const Footer = () => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -76,13 +77,8 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 md:gap-8">
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-2.5">
-            <Link to="/" className="inline-block">
-              <span className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-brand-cream">
-                OKHARI<span className="text-brand-gold">INDIA</span>
-              </span>
-              <p className="font-hindi text-xs text-brand-gold font-medium mt-0.5">
-                हमारे खेतों से आपके घर तक
-              </p>
+            <Link to="/" className="inline-block" aria-label="Okhariindia Home">
+              <BrandLogo variant="dark" size="md" showTagline />
             </Link>
 
             <p className="text-xs text-brand-cream/75 leading-relaxed max-w-sm">

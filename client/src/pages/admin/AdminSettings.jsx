@@ -53,6 +53,7 @@ export const AdminSettings = () => {
     setUploadingHero(true);
     try {
       const uploadData = new FormData();
+      uploadData.append('folder', 'banners');
       uploadData.append('image', file);
       const res = await uploadImage(uploadData);
       if (res?.data?.url) {
@@ -339,7 +340,7 @@ export const AdminSettings = () => {
                     hero: { ...formData.hero, image: e.target.value },
                   })
                 }
-                placeholder="/images/hero-reference-1600x400.jpg"
+                placeholder="https://res.cloudinary.com/... or /images/hero-default-2k.jpg"
                 className="w-full p-2 rounded-lg border border-gray-200 focus:outline-none text-xs font-mono"
               />
             </div>

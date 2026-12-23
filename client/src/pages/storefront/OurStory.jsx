@@ -39,6 +39,9 @@ export const OurStory = () => {
           <p className="text-sm sm:text-base font-semibold text-brand-gold tracking-wide mt-2">
             Connected to Tradition, Recognized for Quality — From Our Farms to Your Home
           </p>
+          <p className="font-hindi text-sm sm:text-base text-brand-forest/80 font-medium mt-1">
+            परंपरा से जुड़ाव, गुणवत्ता से पहचान — हमारे खेतों से आपके घर तक!
+          </p>
           <p className="text-sm sm:text-base text-ink-secondary mt-3 max-w-2xl mx-auto leading-relaxed">
             Reviving the true taste and integrity of the Indian kitchen with stone-ground and traditionally pounded spices crafted in Dhamangaon, Betul, Madhya Pradesh.
           </p>
@@ -55,6 +58,9 @@ export const OurStory = () => {
             <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-snug">
               Where Does the Real Taste of Your Food Come From?
             </h2>
+            <p className="font-hindi text-xs sm:text-sm text-brand-gold font-medium">
+              क्या आप जानते हैं... आपके खाने का असली स्वाद शुद्धता, गुणवत्ता और सही मसालों से आता है!
+            </p>
             <p className="text-sm sm:text-base text-brand-cream/85 leading-relaxed">
               It comes from <strong className="text-brand-gold">purity</strong>,{' '}
               <strong className="text-brand-gold">quality</strong>, and the{' '}
@@ -69,6 +75,9 @@ export const OurStory = () => {
             <p className="text-xs text-brand-cream/85 leading-relaxed">
               Never compromise on quality. Stay away from adulterated spices — choose pure, authentic ingredients and care for your family&apos;s health.
             </p>
+            <p className="font-hindi text-[11px] text-brand-gold/95 leading-relaxed pt-1.5 border-t border-white/10">
+              गुणवत्ता से समझौता न करें। मिलावटी मसालों से बचें, अपना और अपने परिवार की सेहत का ध्यान रखें।
+            </p>
           </div>
         </div>
 
@@ -81,6 +90,9 @@ export const OurStory = () => {
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-forest">
               Traditional Wisdom Meets Modern Craftsmanship
             </h2>
+            <p className="font-hindi text-xs sm:text-sm text-brand-gold font-medium">
+              जहाँ आधुनिक मशीनों की तकनीक और पारंपरिक तरीकों का अनुभव मिलकर तैयार करते हैं स्वादिष्ट मसाले।
+            </p>
             <p className="text-sm text-ink-secondary leading-relaxed">
               Decades ago, every Indian home relied on the traditional stone mortar and pestle (the <em>Okhari</em>). Spices were pounded gently in small batches, filling entire neighborhoods with the rich aroma of intact natural oils.
             </p>
@@ -113,6 +125,9 @@ export const OurStory = () => {
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-forest">
               Giving Spices a New Identity from Betul District
             </h2>
+            <p className="font-hindi text-xs sm:text-sm text-brand-gold font-medium">
+              अब बैतूल जिले में मसालों की दुनिया को मिल रही है एक नई पहचान!
+            </p>
             <p className="text-sm text-ink-secondary leading-relaxed">
               Recognized as one of Betul district&apos;s most trusted spice facilities, our unit in Dhamangaon partners directly with small and large farmers across Madhya Pradesh alongside iconic single-origin harvests from across India.
             </p>
@@ -131,6 +146,9 @@ export const OurStory = () => {
             <h3 className="font-serif text-lg font-bold text-brand-forest">
               Empowered by Local Farmers
             </h3>
+            <p className="font-hindi text-[11px] text-brand-gold font-medium">
+              मध्यप्रदेश (बैतूल) के छोटे-बड़े किसानों द्वारा तैयार मसाले
+            </p>
             <p className="text-xs text-ink-secondary leading-relaxed">
               Spices cultivated and sourced directly from dedicated small and large farming families across Betul, Madhya Pradesh and India&apos;s finest agro-belts.
             </p>
@@ -143,6 +161,9 @@ export const OurStory = () => {
             <h3 className="font-serif text-lg font-bold text-brand-forest">
               Traditional Craft &amp; Modern Tech
             </h3>
+            <p className="font-hindi text-[11px] text-brand-gold font-medium">
+              आधुनिक मशीनों के साथ पारंपरिक तरीके से बनाए गए स्वादिष्ट मसाले
+            </p>
             <p className="text-xs text-ink-secondary leading-relaxed">
               Low-heat pounding and grinding machinery inspired by traditional okhali techniques preserves authentic taste, aroma, and medicinal richness.
             </p>
@@ -155,6 +176,9 @@ export const OurStory = () => {
             <h3 className="font-serif text-lg font-bold text-brand-forest">
               Our Core Purpose
             </h3>
+            <p className="font-hindi text-[11px] text-brand-gold font-medium">
+              हमारा उद्देश्य — सिर्फ स्वाद नहीं, गुणवत्ता, शुद्धता और भरोसा भी
+            </p>
             <p className="text-xs text-ink-secondary leading-relaxed">
               Beyond enhancing every recipe, we exist to deliver verified quality, zero-adulteration purity, and lasting trust to every household.
             </p>
@@ -170,6 +194,9 @@ export const OurStory = () => {
             <p className="text-sm text-brand-gold font-semibold mt-1">
               Authentic Taste · Pure Health · Heritage Values
             </p>
+            <p className="font-hindi text-xs text-brand-forest/75 font-medium mt-0.5">
+              स्वाद · शुद्धता व सेहत · परंपरा और संस्कार
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
@@ -178,7 +205,7 @@ export const OurStory = () => {
                 01
               </span>
               <h4 className="font-serif text-base font-bold text-brand-forest">
-                Authentic Taste
+                Authentic Taste <span className="font-hindi text-brand-gold text-xs font-medium">(असली स्वाद)</span>
               </h4>
               <p className="text-xs text-ink-secondary leading-relaxed">
                 Unmistakable aroma and deep culinary satisfaction. Just a pinch of OKHARIINDIA delivers the richness that commercial powders lose during high-heat milling.
@@ -190,7 +217,7 @@ export const OurStory = () => {
                 02
               </span>
               <h4 className="font-serif text-base font-bold text-brand-forest">
-                Pure Health
+                Pure Health <span className="font-hindi text-brand-gold text-xs font-medium">(शुद्धता व सेहत)</span>
               </h4>
               <p className="text-xs text-ink-secondary leading-relaxed">
                 100% free from artificial dyes, starch fillers, and chemical preservatives — nutrient-dense spices crafted to protect your family&apos;s everyday wellbeing.
@@ -202,7 +229,7 @@ export const OurStory = () => {
                 03
               </span>
               <h4 className="font-serif text-base font-bold text-brand-forest">
-                Heritage Values
+                Heritage Values <span className="font-hindi text-brand-gold text-xs font-medium">(परंपरा से जुड़ाव)</span>
               </h4>
               <p className="text-xs text-ink-secondary leading-relaxed">
                 Honoring traditional Indian food wisdom while empowering rural farming families with fair, long-term partnerships.
@@ -221,6 +248,9 @@ export const OurStory = () => {
             <h3 className="font-serif text-xl font-bold text-brand-forest">
               OKHARIINDIA — From Our Farms to Your Home
             </h3>
+            <p className="font-hindi text-xs text-brand-gold font-medium">
+              हमारे खेतों से आपके घर तक!
+            </p>
             <div className="flex items-start gap-2 pt-1">
               <MapPin className="w-4 h-4 text-brand-gold shrink-0 mt-0.5" />
               <span>

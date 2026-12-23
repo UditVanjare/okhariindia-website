@@ -188,7 +188,7 @@ export const Cart = () => {
                       <div className="flex items-center gap-4 sm:gap-5 w-full sm:w-auto">
                         <div className="relative shrink-0">
                           <img
-                            src={item.image || 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=200&q=80'}
+                            src={item.image || '/images/story-betul-spices.jpg'}
                             alt={item.name}
                             className="w-20 h-20 sm:w-22 sm:h-22 object-contain rounded-xl bg-brand-cream p-1.5 border border-brand-subtle"
                           />

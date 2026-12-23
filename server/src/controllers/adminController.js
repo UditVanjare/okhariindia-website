@@ -5,6 +5,8 @@ import { Enquiry } from '../models/Enquiry.js';
 import { SiteSettings } from '../models/SiteSettings.js';
 import { AppError } from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
+import { ENV } from '../config/env.js';
+import { isCloudinaryConfigured, uploadBufferToCloudinary } from '../config/cloudinary.js';
 
 // --- Dashboard Stats ---
 export const getDashboardStats = asyncHandler(async (req, res) => {
@@ -395,20 +397,34 @@ export const updateSettings = asyncHandler(async (req, res) => {
 });
 
 // --- Upload Handler ---
+const ALLOWED_IMAGE_SUBFOLDERS = new Set(['products', 'categories', 'banners', 'social']);
+
 export const uploadImage = asyncHandler(async (req, res, next) => {
   if (!req.file) {
     return next(new AppError('Please select a file to upload.', 400));
   }
 
-  // Convert buffer to data URI for dev/local or cloud storage
-  const b64 = Buffer.from(req.file.buffer).toString('base64');
-  const dataURI = `data:${req.file.mimetype};base64,${b64}`;
+  if (!isCloudinaryConfigured()) {
+    return next(
+      new AppError(
+        'Cloudinary is not configured. Please add CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET in server/.env.',
+        500
+      )
+    );
+  }
+
+  const rawFolder = String(req.body?.folder || req.query?.folder || '').trim().toLowerCase();
+  const folder = ALLOWED_IMAGE_SUBFOLDERS.has(rawFolder)
+    ? `${ENV.CLOUDINARY_FOLDER}/${rawFolder}`
+    : ENV.CLOUDINARY_FOLDER;
+
+  const uploaded = await uploadBufferToCloudinary(req.file.buffer, folder);
 
   res.status(200).json({
     success: true,
     data: {
-      url: dataURI,
-      publicId: `upload_${Date.now()}`,
+      url: uploaded.url,
+      publicId: uploaded.publicId,
     },
   });
 });

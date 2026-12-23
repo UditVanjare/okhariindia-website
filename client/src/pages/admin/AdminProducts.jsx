@@ -102,23 +102,15 @@ export const AdminProducts = () => {
       features: ['', '', '', ''],
       ingredients: '',
       howToUse: '',
-      storage: 'Store in an airtight container in a cool, dry place.',
+      storage: '',
       isVeg: true,
       isFeatured: false,
       status: 'published',
-      images: [
-        {
-          url: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80',
-          alt: '',
-        },
-      ],
+      images: [],
       variants: [
-        { sku: 'OKH-NEW-100', label: '100g', weightGrams: 100, price: 9900, mrp: 12000, stock: 50, isActive: true },
+        { sku: '', label: '100g', weightGrams: 100, price: 0, mrp: 0, stock: 0, isActive: true },
       ],
-      nutrition: [
-        { label: 'Energy', value: '350 kcal' },
-        { label: 'Protein', value: '8g' },
-      ],
+      nutrition: [],
     });
     setIsModalOpen(true);
   };
@@ -145,6 +137,7 @@ export const AdminProducts = () => {
     setUploadingImage(true);
     try {
       const formData = new FormData();
+      formData.append('folder', 'products');
       formData.append('image', file);
       const res = await uploadImage(formData);
       if (res?.data?.url) {
@@ -290,7 +283,7 @@ export const AdminProducts = () => {
                             <img
                               src={
                                 prod.images?.[0]?.url ||
-                                'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=100&q=80'
+                                '/images/story-betul-spices.jpg'
                               }
                               alt={prod.name}
                               className="w-10 h-10 object-contain rounded-md bg-gray-50 p-1 border border-gray-200 flex-shrink-0"

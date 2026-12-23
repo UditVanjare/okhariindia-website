@@ -420,7 +420,7 @@ export const AdminHomeSections = () => {
                                   <img
                                     src={
                                       prod.images?.[0]?.url ||
-                                      'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=100&q=80'
+                                      '/images/story-betul-spices.jpg'
                                     }
                                     alt={prod.name}
                                     className="w-9 h-9 rounded-lg object-contain bg-white border border-gray-200 p-0.5 shrink-0"
@@ -511,7 +511,7 @@ export const AdminHomeSections = () => {
                                   <img
                                     src={
                                       prod.images?.[0]?.url ||
-                                      'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=100&q=80'
+                                      '/images/story-betul-spices.jpg'
                                     }
                                     alt={prod.name}
                                     className="w-9 h-9 rounded-lg object-contain bg-gray-50 border border-gray-200 p-0.5 shrink-0"

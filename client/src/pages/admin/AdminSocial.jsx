@@ -94,6 +94,7 @@ export const AdminSocial = () => {
     setUploadingReelIdx(index);
     try {
       const uploadData = new FormData();
+      uploadData.append('folder', 'social');
       uploadData.append('image', file);
       const res = await uploadImage(uploadData);
       const uploadedUrl = res?.data?.url || res?.data?.data?.url;

@@ -149,7 +149,7 @@ export const ProductDetail = () => {
               <img
                 src={
                   product.images?.[activeImageIndex]?.url ||
-                  'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80'
+                  '/images/story-betul-spices.jpg'
                 }
                 alt={product.name}
                 className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"

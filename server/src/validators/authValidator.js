@@ -12,6 +12,15 @@ export const loginSchema = z.object({
   password: z.string().min(1, 'Password is required'),
 });
 
+export const googleAuthSchema = z
+  .object({
+    credential: z.string().min(1).optional(),
+    accessToken: z.string().min(1).optional(),
+  })
+  .refine((data) => Boolean(data.credential || data.accessToken), {
+    message: 'Google authentication token is required',
+  });
+
 export const addressSchema = z.object({
   label: z.string().optional(),
   name: z.string().min(2, 'Name is required'),

@@ -86,7 +86,7 @@ export const AdminCategories = () => {
       name: '',
       slug: '',
       description: '',
-      image: { url: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=400&q=80' },
+      image: { url: '' },
       sortOrder: categories.length + 1,
       isActive: true,
     });
@@ -148,6 +148,7 @@ export const AdminCategories = () => {
     setUploadingImage(true);
     try {
       const formData = new FormData();
+      formData.append('folder', 'categories');
       formData.append('image', file);
       const res = await uploadImage(formData);
       if (res?.data?.data?.url || res?.data?.url) {
@@ -210,7 +211,7 @@ export const AdminCategories = () => {
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3">
                         <img
-                          src={cat.image?.url || 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=100&q=80'}
+                          src={cat.image?.url || '/images/story-betul-spices.jpg'}
                           alt={cat.name}
                           className="w-10 h-10 rounded-full object-cover border border-gray-200 flex-shrink-0"
                         />

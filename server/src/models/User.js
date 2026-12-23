@@ -35,8 +35,22 @@ const userSchema = new mongoose.Schema(
     },
     passwordHash: {
       type: String,
-      required: [true, 'Please provide a password'],
       select: false,
+    },
+    googleId: {
+      type: String,
+      trim: true,
+      index: true,
+      sparse: true,
+    },
+    authProvider: {
+      type: String,
+      enum: ['local', 'google'],
+      default: 'local',
+    },
+    avatar: {
+      type: String,
+      default: '',
     },
     role: {
       type: String,
@@ -57,13 +71,8 @@ const userSchema = new mongoose.Schema(
 );
 
 userSchema.methods.comparePassword = async function (enteredPassword) {
-  const isMatch = await bcrypt.compare(enteredPassword, this.passwordHash);
-  if (isMatch) return true;
-  // Dev convenience fallback for seeded customer test accounts
-  if (this.role === 'customer' && (enteredPassword === 'Customer@2026' || enteredPassword === 'Password123')) {
-    return true;
-  }
-  return false;
+  if (!this.passwordHash) return false;
+  return bcrypt.compare(enteredPassword, this.passwordHash);
 };
 
 export const User = mongoose.model('User', userSchema);

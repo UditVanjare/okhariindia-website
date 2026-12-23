@@ -105,7 +105,7 @@ export const Orders = () => {
                     <div key={idx} className="py-3 first:pt-0 last:pb-0 flex items-center justify-between gap-4 text-xs">
                       <div className="flex items-center gap-3.5">
                         <img
-                          src={item.image || 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=100&q=80'}
+                          src={item.image || '/images/story-betul-spices.jpg'}
                           alt={item.name}
                           className="w-12 h-12 object-contain rounded-md bg-brand-cream p-1 border border-brand-subtle flex-shrink-0"
                         />

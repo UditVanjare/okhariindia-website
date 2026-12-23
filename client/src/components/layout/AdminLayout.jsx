@@ -16,6 +16,7 @@ import {
   LayoutGrid,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
+import BrandLogo from '../common/BrandLogo.jsx';
 
 export const AdminLayout = () => {
   const { user, logout } = useAuth();
@@ -54,11 +55,9 @@ export const AdminLayout = () => {
     <div className="flex flex-col h-full bg-[#1B3B2B] text-brand-cream">
       {/* Brand Header */}
       <div className="p-6 border-b border-white/10">
-        <Link to="/admin" className="block">
-          <span className="font-serif text-xl font-bold tracking-tight text-brand-cream">
-            OKHARI<span className="text-brand-gold">INDIA</span>
-          </span>
-          <span className="text-[10px] font-bold uppercase tracking-widest text-brand-gold-light block mt-0.5">
+        <Link to="/admin" className="block" aria-label="Okhariindia Admin Home">
+          <BrandLogo variant="dark" size="sm" />
+          <span className="text-[10px] font-bold uppercase tracking-widest text-brand-gold-light block mt-1.5">
             Admin Management Console
           </span>
         </Link>
