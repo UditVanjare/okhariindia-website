@@ -51,15 +51,31 @@ export const getPublicSettings = asyncHandler(async (req, res) => {
     }));
   }
 
-  // Upgrade legacy placeholder contact numbers to the official business number
+  // Upgrade legacy placeholder contact & FSSAI values to the official business card values
   const contactUpdates = {};
-  if (settings.contact?.phone === '+91 98765 43210') {
-    contactUpdates['contact.phone'] = '+91 88202 80744';
-    settings.contact.phone = '+91 88202 80744';
+  if (['+91 98765 43210', '+91 88202 80744'].includes(settings.contact?.phone)) {
+    contactUpdates['contact.phone'] = '+91 89895 25595';
+    settings.contact.phone = '+91 89895 25595';
   }
-  if (settings.contact?.whatsapp === '+91 98765 43210') {
-    contactUpdates['contact.whatsapp'] = '+91 88202 80744';
-    settings.contact.whatsapp = '+91 88202 80744';
+  if (['+91 98765 43210', '+91 88202 80744'].includes(settings.contact?.whatsapp)) {
+    contactUpdates['contact.whatsapp'] = '+91 89895 25595';
+    settings.contact.whatsapp = '+91 89895 25595';
+  }
+  if (settings.contact?.email === 'care@okhariindia.com') {
+    contactUpdates['contact.email'] = 'okhariindia@gmail.com';
+    settings.contact.email = 'okhariindia@gmail.com';
+  }
+  if (
+    settings.contact?.address?.includes('Spice Market Lane') ||
+    settings.contact?.address?.includes('Heritage Foods Pvt. Ltd.')
+  ) {
+    contactUpdates['contact.address'] =
+      'OKHARIINDIA, 236 P.H. No. 72, House No. 189 to End, Dhamangaon, Betul, Madhya Pradesh - 460220';
+    settings.contact.address = contactUpdates['contact.address'];
+  }
+  if (settings.fssaiNumber === '10023011000123') {
+    contactUpdates.fssaiNumber = '';
+    settings.fssaiNumber = '';
   }
   if (Object.keys(contactUpdates).length > 0) {
     await SiteSettings.updateOne({ _id: settings._id }, { $set: contactUpdates });

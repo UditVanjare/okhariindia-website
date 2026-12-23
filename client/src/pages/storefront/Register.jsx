@@ -111,7 +111,7 @@ export const Register = () => {
                   type="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="+91 88202 80744"
+                  placeholder="+91 89895 25595"
                   className="w-full pl-9 pr-3.5 py-2.5 text-xs rounded-lg border border-brand-subtle focus:ring-1 focus:ring-brand-gold focus:outline-none"
                 />
                 <Phone className="w-4 h-4 text-ink-secondary absolute left-3 top-3 pointer-events-none" />

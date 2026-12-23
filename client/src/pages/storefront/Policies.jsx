@@ -15,23 +15,23 @@ export const Policies = () => {
           <p>
             At OKHARIINDIA, we understand that authentic spices and roasted snacks are best enjoyed fresh. We ensure that your orders are packed with care in aroma-preserving barrier packaging and dispatched at the earliest.
           </p>
-          <h3 className="font-serif text-lg font-bold text-brand-forest mt-4">1. Delivery Zones & Timeline</h3>
+          <h3 className="font-serif text-lg font-bold text-brand-forest mt-4">1. Delivery Zones &amp; Dispatch</h3>
           <p>
-            We ship to over 19,000 PIN codes across India through premier courier partners including BlueDart Express, Delhivery, and DTDC. Orders placed before 1:00 PM IST on working days are typically processed and dispatched within 24 hours.
+            We ship across serviceable Indian PIN codes through reliable regional and national parcel carriers. Orders placed on working days are processed and dispatched promptly from our Betul facility.
           </p>
           <p>
-            Metro cities usually receive deliveries within 2 to 4 business days. Regional and interior destinations may take 4 to 7 business days depending on courier connectivity.
+            Delivery timeframes vary based on your destination and local carrier schedules.
           </p>
           <h3 className="font-serif text-lg font-bold text-brand-forest mt-4">2. Shipping Charges</h3>
           <p>
-            <strong>Standard Shipping:</strong> A flat delivery charge of ₹40 applies to orders below ₹999.
+            <strong>Standard Shipping:</strong> A flat delivery charge applies below the free shipping threshold configured in our store.
           </p>
           <p>
-            <strong>Free Shipping:</strong> All orders with a subtotal of ₹999 or higher qualify automatically for 100% Free Doorstep Delivery.
+            <strong>Free Shipping:</strong> Eligible orders meeting the store threshold qualify automatically for Free Doorstep Delivery when the promotion is active.
           </p>
-          <h3 className="font-serif text-lg font-bold text-brand-forest mt-4">3. Order Tracking</h3>
+          <h3 className="font-serif text-lg font-bold text-brand-forest mt-4">3. Order Updates</h3>
           <p>
-            Once dispatched, a tracking AWB number and live tracking link will be sent to your registered phone number and email address. You may also track the shipment status anytime directly under your account orders dashboard.
+            You can view your order status anytime under your account orders dashboard, or reach our customer care team on WhatsApp or phone at +91 89895 25595 / +91 78981 74528 for assistance.
           </p>
         </div>
       ),
@@ -46,7 +46,7 @@ export const Policies = () => {
           </p>
           <h3 className="font-serif text-lg font-bold text-brand-forest mt-4">1. Damaged or Tampered Shipments</h3>
           <p>
-            If your package arrives physically damaged, punctured, or tampered with in transit, please take a photograph and notify our care team within 48 hours of delivery at <strong>okhariindia@gmail.com</strong> or WhatsApp <strong>+91 88202 80744</strong>.
+            If your package arrives physically damaged, punctured, or tampered with in transit, please take a photograph and notify our care team within 48 hours of delivery at <strong>okhariindia@gmail.com</strong> or WhatsApp <strong>+91 89895 25595</strong>.
           </p>
           <p>
             Upon quick verification, we will immediately initiate an express free replacement dispatch or issue a 100% full refund to your original payment method.
@@ -87,15 +87,15 @@ export const Policies = () => {
       content: (
         <div className="space-y-4">
           <p>
-            Welcome to the OKHARIINDIA website (owned and operated by OKHARIINDIA Heritage Foods Pvt. Ltd.). By browsing or ordering from this platform, you agree to comply with and be bound by the following terms of use.
+            Welcome to the OKHARIINDIA website. By browsing or ordering from this platform, you agree to comply with and be bound by the following terms of use.
           </p>
           <h3 className="font-serif text-lg font-bold text-brand-forest mt-4">1. Product Information & Pricing</h3>
           <p>
             We strive to display accurate descriptions, ingredients, and prices. Prices are subject to revision without prior notice. All weights specified are net weight at the time of packaging.
           </p>
-          <h3 className="font-serif text-lg font-bold text-brand-forest mt-4">2. Statutory Compliance & FSSAI</h3>
+          <h3 className="font-serif text-lg font-bold text-brand-forest mt-4">2. Statutory Food Safety</h3>
           <p>
-            All food products are manufactured, packed, and sold in strict compliance with the Food Safety and Standards Authority of India (FSSAI) guidelines under License Number 10023011000123.
+            All food products are manufactured, packed, and sold in strict compliance with the Food Safety and Standards Authority of India (FSSAI) hygiene and packaging guidelines.
           </p>
           <h3 className="font-serif text-lg font-bold text-brand-forest mt-4">3. Governing Law</h3>
           <p>
@@ -121,7 +121,7 @@ export const Policies = () => {
           <h1 className="font-serif text-3xl font-bold text-brand-forest">
             {currentPolicy.title}
           </h1>
-          <p className="text-xs text-ink-secondary mt-1">OKHARIINDIA Heritage Foods Pvt. Ltd.</p>
+          <p className="text-xs text-ink-secondary mt-1">OKHARIINDIA — Pure Spices from Betul, Madhya Pradesh</p>
         </div>
       </div>
 

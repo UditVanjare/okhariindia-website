@@ -256,12 +256,12 @@ export const AdminOrders = () => {
                 <div className="border-b border-gray-200 pb-4 flex justify-between items-start">
                   <div>
                     <h2 className="font-serif text-xl font-bold text-brand-forest">
-                      OKHARIINDIA Heritage Foods
+                      OKHARIINDIA
                     </h2>
                     <p className="text-gray-500 text-[11px] mt-0.5">
-                      Dhamangaon, Betul, Madhya Pradesh, India 460220<br />
-                      FSSAI Lic. No: <strong>10023011000123</strong><br />
-                      GSTIN: 07AAAAA0000A1Z5
+                      236 P.H. No. 72, House No. 189 to End,<br />
+                      Dhamangaon, Betul, Madhya Pradesh - 460220<br />
+                      Phone: +91 89895 25595 / +91 78981 74528 · Email: okhariindia@gmail.com
                     </p>
                   </div>
                   <div className="text-right">

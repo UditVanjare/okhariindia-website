@@ -39,7 +39,7 @@ export const Checkout = () => {
     line1: defaultAddr?.line1 || '',
     line2: defaultAddr?.line2 || '',
     city: defaultAddr?.city || '',
-    state: defaultAddr?.state || 'Delhi',
+    state: defaultAddr?.state || 'Madhya Pradesh',
     pincode: defaultAddr?.pincode || '',
   });
 
@@ -371,7 +371,7 @@ export const Checkout = () => {
                       required
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+91 88202 80744"
+                      placeholder="+91 89895 25595"
                       className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-brand-subtle focus:ring-1 focus:ring-brand-gold focus:outline-none"
                     />
                   </div>

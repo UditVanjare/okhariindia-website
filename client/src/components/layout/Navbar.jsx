@@ -118,7 +118,7 @@ export const Navbar = () => {
                   OKHARI<span className="text-brand-gold">INDIA</span>
                 </span>
                 <span className="font-hindi text-[11px] sm:text-xs text-brand-gold font-semibold tracking-wider mt-1 whitespace-nowrap">
-                  स्वाद भी, सेहत भी, संस्कार भी
+                  हमारे खेतों से आपके घर तक
                 </span>
               </Link>
 
@@ -171,7 +171,7 @@ export const Navbar = () => {
                     }`
                   }
                 >
-                  Contact
+                  Connect Us
                 </NavLink>
               </nav>
             </div>
@@ -405,7 +405,7 @@ export const Navbar = () => {
                     Our Story
                   </Link>
                   <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)} className="block">
-                    Contact Us
+                    Connect Us
                   </Link>
                 </div>
               </div>

@@ -38,7 +38,7 @@ export const seedDatabase = async (force = false) => {
     const admin = await User.create({
       name: 'OKHARIINDIA Administrator',
       email: ENV.ADMIN_EMAIL,
-      phone: '+91 88202 80744',
+      phone: '+91 89895 25595',
       passwordHash: adminPasswordHash,
       role: 'admin',
     });
@@ -72,7 +72,7 @@ export const seedDatabase = async (force = false) => {
       showAnnouncement: true,
       hero: {
         title: 'From Nature To Your Home',
-        hindiTagline: 'स्वाद भी, सेहत भी, संस्कार भी',
+        hindiTagline: 'हमारे खेतों से आपके घर तक',
         subtitle: 'Experience stone-ground, 100% natural spices, slow-roasted crunchy makhana, and fragrant mountain teas crafted with pure ancestral heritage.',
         image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1600&q=80',
         ctaPrimaryLabel: 'Explore Products',
@@ -86,17 +86,17 @@ export const seedDatabase = async (force = false) => {
       codEnabled: true,
       codFee: 0,
       contact: {
-        phone: '+91 88202 80744',
-        whatsapp: '+91 88202 80744',
+        phone: '+91 89895 25595',
+        whatsapp: '+91 89895 25595',
         email: 'okhariindia@gmail.com',
-        address: 'OKHARIINDIA Heritage Foods Pvt. Ltd., Dhamangaon, Betul, Madhya Pradesh, India 460220',
+        address: 'OKHARIINDIA, 236 P.H. No. 72, House No. 189 to End, Dhamangaon, Betul, Madhya Pradesh - 460220',
       },
       social: {
         instagram: 'https://instagram.com/okhariindia',
         whatsappChannel: '',
-        facebook: 'https://facebook.com/okhariindia',
-        youtube: 'https://youtube.com/@okhariindia',
-        x: 'https://x.com/okhariindia',
+        facebook: '',
+        youtube: '',
+        x: '',
       },
       instagramReels: [
         {
@@ -121,7 +121,7 @@ export const seedDatabase = async (force = false) => {
           instaUrl: 'https://instagram.com/okhariindia',
         },
       ],
-      fssaiNumber: '10023011000123',
+      fssaiNumber: '',
     });
     console.log('✅ Seeded SiteSettings');
 

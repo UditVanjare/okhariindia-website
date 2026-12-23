@@ -210,7 +210,7 @@ export const AdminSocial = () => {
                     contact: { ...formData.contact, whatsapp: e.target.value },
                   })
                 }
-                placeholder="+91 88202 80744"
+                placeholder="+91 89895 25595"
                 className="w-full p-2.5 rounded-lg border border-gray-200 focus:outline-none font-mono"
               />
               <span className="text-[10px] text-gray-400 mt-0.5 block">
@@ -232,7 +232,7 @@ export const AdminSocial = () => {
                     contact: { ...formData.contact, phone: e.target.value },
                   })
                 }
-                placeholder="+91 88202 80744"
+                placeholder="+91 89895 25595"
                 className="w-full p-2.5 rounded-lg border border-gray-200 focus:outline-none font-mono"
               />
               <span className="text-[10px] text-gray-400 mt-0.5 block">

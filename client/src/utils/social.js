@@ -1,4 +1,5 @@
-export const DEFAULT_WHATSAPP_NUMBER = '+91 88202 80744';
+export const DEFAULT_WHATSAPP_NUMBER = '+91 89895 25595';
+export const SECONDARY_PHONE_NUMBER = '+91 78981 74528';
 export const DEFAULT_INSTAGRAM_URL = 'https://instagram.com/okhariindia';
 
 export const DEFAULT_INSTAGRAM_REELS = [
@@ -47,7 +48,7 @@ export const isPlayableVideoUrl = (url) => {
  */
 export const buildWhatsAppOrderUrl = (rawPhone, message) => {
   const digits = String(rawPhone || DEFAULT_WHATSAPP_NUMBER).replace(/\D/g, '');
-  const normalized = digits.length === 10 ? `91${digits}` : digits || '918820280744';
+  const normalized = digits.length === 10 ? `91${digits}` : digits || '918989525595';
   const textParam = message ? `?text=${encodeURIComponent(message)}` : '';
   return `https://wa.me/${normalized}${textParam}`;
 };

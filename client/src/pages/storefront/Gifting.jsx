@@ -251,7 +251,7 @@ export const Gifting = () => {
                     required
                     value={formData.mobile}
                     onChange={(e) => setFormData({ ...formData, mobile: e.target.value })}
-                    placeholder="+91 88202 80744"
+                    placeholder="+91 89895 25595"
                     className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-brand-subtle focus:ring-1 focus:ring-brand-gold focus:outline-none"
                   />
                 </div>

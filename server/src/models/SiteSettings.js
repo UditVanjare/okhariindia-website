@@ -73,20 +73,20 @@ const siteSettingsSchema = new mongoose.Schema(
       default: 0,
     },
     contact: {
-      phone: { type: String, default: '+91 88202 80744' },
-      whatsapp: { type: String, default: '+91 88202 80744' },
+      phone: { type: String, default: '+91 89895 25595' },
+      whatsapp: { type: String, default: '+91 89895 25595' },
       email: { type: String, default: 'okhariindia@gmail.com' },
       address: {
         type: String,
-        default: 'OKHARIINDIA Heritage Foods Pvt. Ltd., Dhamangaon, Betul, Madhya Pradesh, India 460220',
+        default: 'OKHARIINDIA, 236 P.H. No. 72, House No. 189 to End, Dhamangaon, Betul, Madhya Pradesh - 460220',
       },
     },
     social: {
       instagram: { type: String, default: 'https://instagram.com/okhariindia' },
       whatsappChannel: { type: String, default: '' },
-      facebook: { type: String, default: 'https://facebook.com/okhariindia' },
-      youtube: { type: String, default: 'https://youtube.com/@okhariindia' },
-      x: { type: String, default: 'https://x.com/okhariindia' },
+      facebook: { type: String, default: '' },
+      youtube: { type: String, default: '' },
+      x: { type: String, default: '' },
     },
     instagramReels: {
       type: [
@@ -148,7 +148,7 @@ const siteSettingsSchema = new mongoose.Schema(
     },
     fssaiNumber: {
       type: String,
-      default: '10023011000123', // Clean realistic FSSAI license placeholder
+      default: '',
     },
   },
   {

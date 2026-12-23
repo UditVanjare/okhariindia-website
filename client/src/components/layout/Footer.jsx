@@ -3,7 +3,12 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Mail, Phone, MapPin, Instagram, Facebook, Youtube, Twitter, Shield, Heart, MessageCircle } from 'lucide-react';
 import { fetchPublicSettings } from '../../api/settings.js';
-import { DEFAULT_INSTAGRAM_URL, DEFAULT_WHATSAPP_NUMBER, buildWhatsAppOrderUrl } from '../../utils/social.js';
+import {
+  DEFAULT_INSTAGRAM_URL,
+  DEFAULT_WHATSAPP_NUMBER,
+  SECONDARY_PHONE_NUMBER,
+  buildWhatsAppOrderUrl,
+} from '../../utils/social.js';
 
 export const Footer = () => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -76,35 +81,46 @@ export const Footer = () => {
                 OKHARI<span className="text-brand-gold">INDIA</span>
               </span>
               <p className="font-hindi text-xs text-brand-gold font-medium mt-0.5">
-                स्वाद भी, सेहत भी, संस्कार भी
+                हमारे खेतों से आपके घर तक
               </p>
             </Link>
 
             <p className="text-xs text-brand-cream/75 leading-relaxed max-w-sm">
-              Rooted in pure native Indian traditions. We bridge the gap between traditional farm heritage and modern homes, providing stone-ground spices, roasted makhana, single-estate teas, and holistic wellness.
+              Premium Spices Brand — परंपरा से जुड़ाव, गुणवत्ता से पहचान। Stone-ground and traditionally pounded spices sourced directly from native Indian farms.
             </p>
 
-            {/* FSSAI License Pill */}
-            <div className="inline-flex items-center gap-2 bg-white/5 border border-white/15 px-2.5 py-1 rounded-lg text-xs">
-              <Shield className="w-3.5 h-3.5 text-brand-gold" />
-              <span>
-                FSSAI Lic. No: <strong className="text-brand-gold">10023011000123</strong>
-              </span>
-            </div>
+            {/* FSSAI License Pill (only shown when a verified license number is configured) */}
+            {siteSettings.fssaiNumber && siteSettings.fssaiNumber !== '10023011000123' && (
+              <div className="inline-flex items-center gap-2 bg-white/5 border border-white/15 px-2.5 py-1 rounded-lg text-xs">
+                <Shield className="w-3.5 h-3.5 text-brand-gold" />
+                <span>
+                  FSSAI Lic. No: <strong className="text-brand-gold">{siteSettings.fssaiNumber}</strong>
+                </span>
+              </div>
+            )}
 
             {/* Contact details */}
             <div className="space-y-1.5 pt-1 text-xs text-brand-cream/80">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-brand-gold flex-shrink-0 mt-0.5" />
-                <span>Dhamangaon, Betul, Madhya Pradesh, India 460220</span>
+                <span>
+                  236 P.H. No. 72, House No. 189 to End, Dhamangaon, Betul, Madhya Pradesh - 460220
+                </span>
               </div>
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 flex-wrap">
                 <Phone className="w-4 h-4 text-brand-gold flex-shrink-0" />
                 <a
                   href={`tel:${(siteSettings.contact?.phone || DEFAULT_WHATSAPP_NUMBER).replace(/\s+/g, '')}`}
                   className="hover:text-brand-gold transition-colors"
                 >
                   {siteSettings.contact?.phone || DEFAULT_WHATSAPP_NUMBER}
+                </a>
+                <span className="text-brand-cream/40">|</span>
+                <a
+                  href={`tel:${SECONDARY_PHONE_NUMBER.replace(/\s+/g, '')}`}
+                  className="hover:text-brand-gold transition-colors"
+                >
+                  {SECONDARY_PHONE_NUMBER}
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
@@ -262,33 +278,39 @@ export const Footer = () => {
             >
               <MessageCircle className="w-4 h-4" />
             </a>
-            <a
-              href={siteSettings.social?.facebook || 'https://facebook.com/okhariindia'}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-brand-gold transition-colors"
-              aria-label="Facebook"
-            >
-              <Facebook className="w-4 h-4" />
-            </a>
-            <a
-              href={siteSettings.social?.youtube || 'https://youtube.com/@okhariindia'}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-brand-gold transition-colors"
-              aria-label="YouTube"
-            >
-              <Youtube className="w-4 h-4" />
-            </a>
-            <a
-              href={siteSettings.social?.x || 'https://x.com/okhariindia'}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-brand-gold transition-colors"
-              aria-label="Twitter / X"
-            >
-              <Twitter className="w-4 h-4" />
-            </a>
+            {siteSettings.social?.facebook && (
+              <a
+                href={siteSettings.social.facebook}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-brand-gold transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-4 h-4" />
+              </a>
+            )}
+            {siteSettings.social?.youtube && (
+              <a
+                href={siteSettings.social.youtube}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-brand-gold transition-colors"
+                aria-label="YouTube"
+              >
+                <Youtube className="w-4 h-4" />
+              </a>
+            )}
+            {siteSettings.social?.x && (
+              <a
+                href={siteSettings.social.x}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-brand-gold transition-colors"
+                aria-label="Twitter / X"
+              >
+                <Twitter className="w-4 h-4" />
+              </a>
+            )}
           </div>
         </div>
       </div>

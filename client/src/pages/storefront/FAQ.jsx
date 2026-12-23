@@ -20,7 +20,7 @@ export const FAQ = () => {
     },
     {
       q: 'What are the delivery charges and timelines?',
-      a: 'We offer FREE delivery across India for all orders above ₹999. For orders under ₹999, a flat delivery fee of ₹40 applies. Metro cities typically receive deliveries within 2-4 business days via BlueDart or Delhivery express couriers.',
+      a: 'We offer FREE delivery promotions on qualifying orders above the store threshold (or a flat doorstep delivery rate shown at checkout). Delivery times depend on your destination and local carrier schedule.',
     },
     {
       q: 'Do you offer Cash on Delivery (COD)?',
@@ -32,7 +32,7 @@ export const FAQ = () => {
     },
     {
       q: 'Can I order customized boxes for Diwali, weddings, or corporate events?',
-      a: 'Yes! We specialize in bespoke handcrafted wooden boxes and luxury hampers customized with your company logo, greeting card, and product choice. Visit our "Gift & Corporate" page or message us on WhatsApp at +91 88202 80744.',
+      a: 'Yes! We specialize in bespoke handcrafted wooden boxes and luxury hampers customized with your company logo, greeting card, and product choice. Visit our "Gift & Corporate" page or message us on WhatsApp at +91 89895 25595.',
     },
   ];
 
@@ -102,7 +102,7 @@ export const FAQ = () => {
           </p>
           <div className="pt-2">
             <a
-              href="https://wa.me/918820280744"
+              href="https://wa.me/918989525595"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-5 py-2.5 rounded-lg transition-colors"

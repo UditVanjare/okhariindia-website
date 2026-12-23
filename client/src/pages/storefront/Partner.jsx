@@ -11,7 +11,7 @@ export const Partner = () => {
     email: '',
     company: '',
     city: '',
-    state: 'Delhi',
+    state: 'Madhya Pradesh',
     experienceYears: '3-5 years',
     message: '',
   });

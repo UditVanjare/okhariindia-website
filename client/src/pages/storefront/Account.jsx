@@ -14,7 +14,7 @@ export const Account = () => {
     line1: '',
     line2: '',
     city: '',
-    state: 'Delhi',
+    state: 'Madhya Pradesh',
     pincode: '',
     isDefault: false,
   });
@@ -30,7 +30,7 @@ export const Account = () => {
       line1: '',
       line2: '',
       city: '',
-      state: 'Delhi',
+      state: 'Madhya Pradesh',
       pincode: '',
       isDefault: false,
     });

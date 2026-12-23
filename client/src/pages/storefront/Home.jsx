@@ -1,18 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
 import {
   ArrowRight,
-  Send,
-  CheckCircle,
   Instagram,
   MessageCircle,
   ExternalLink,
 } from 'lucide-react';
 
 import { fetchProducts, fetchCategories } from '../../api/products.js';
-import { submitEnquiry } from '../../api/enquiries.js';
 import { fetchPublicSettings } from '../../api/settings.js';
 import {
   DEFAULT_INSTAGRAM_REELS,
@@ -28,14 +25,6 @@ import { ProductCardSkeleton } from '../../components/common/Skeleton.jsx';
 import HeroSection from '../../components/storefront/HeroSection.jsx';
 
 export const Home = () => {
-  const [enquiryForm, setEnquiryForm] = useState({
-    name: '',
-    mobile: '',
-    type: 'contact',
-    message: '',
-  });
-  const [enquiryStatus, setEnquiryStatus] = useState({ loading: false, success: false, error: '' });
-
   // Fetch featured products
   const { data: productsData, isLoading: loadingProducts } = useQuery({
     queryKey: ['products', { featured: true }],
@@ -95,26 +84,13 @@ export const Home = () => {
     }
   };
 
-  const handleEnquirySubmit = async (e) => {
-    e.preventDefault();
-    setEnquiryStatus({ loading: true, success: false, error: '' });
-    try {
-      await submitEnquiry(enquiryForm);
-      setEnquiryStatus({ loading: false, success: true, error: '' });
-      setEnquiryForm({ name: '', mobile: '', type: 'contact', message: '' });
-      setTimeout(() => setEnquiryStatus({ loading: false, success: false, error: '' }), 6000);
-    } catch (err) {
-      setEnquiryStatus({ loading: false, success: false, error: err.message });
-    }
-  };
-
   return (
     <>
       <Helmet>
         <title>OKHARIINDIA — Pure, Natural & Traditional Indian Foods</title>
         <meta
           name="description"
-          content="OKHARIINDIA offers 100% natural stone-ground spices, roasted makhana, single-estate teas, and Ayurvedic wellness products. स्वाद भी, सेहत भी, संस्कार भी।"
+          content="OKHARIINDIA offers 100% natural stone-ground spices, roasted makhana, single-estate teas, and Ayurvedic wellness products. हमारे खेतों से आपके घर तक।"
         />
       </Helmet>
 
@@ -334,117 +310,6 @@ export const Home = () => {
                 fallbackVideoUrl={DEFAULT_INSTAGRAM_REELS[idx]?.videoUrl}
               />
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. Quick Enquiry / "Let's Connect" Form */}
-      <section className="py-8 sm:py-10 md:py-12 bg-brand-cream border-t border-brand-subtle">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl p-6 sm:p-10 border border-brand-subtle shadow-md">
-            <div className="text-center max-w-xl mx-auto mb-8">
-              <span className="text-xs uppercase tracking-widest text-brand-gold font-bold">
-                Let&apos;s Connect
-              </span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-brand-forest mt-1">
-                Have a Question or Bulk Requirement?
-              </h2>
-              <p className="text-xs sm:text-sm text-ink-secondary mt-1.5">
-                Whether you need assistance with an order, corporate gifting quotation, or distribution inquiry—our team responds within 24 hours.
-              </p>
-            </div>
-
-            {enquiryStatus.success ? (
-              <div className="bg-emerald-50 border border-emerald-200 p-6 rounded-xl text-center space-y-2">
-                <CheckCircle className="w-8 h-8 text-emerald-600 mx-auto" />
-                <h4 className="font-serif text-lg font-bold text-emerald-900">
-                  Dhanyavaad! Your message has reached us.
-                </h4>
-                <p className="text-xs text-emerald-800">
-                  Our customer care and heritage foods team will call or email you shortly.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleEnquirySubmit} className="space-y-4">
-                {enquiryStatus.error && (
-                  <div className="p-3 bg-red-50 text-red-700 text-xs rounded-lg border border-red-200">
-                    {enquiryStatus.error}
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-ink-primary mb-1">
-                      Your Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={enquiryForm.name}
-                      onChange={(e) => setEnquiryForm({ ...enquiryForm, name: e.target.value })}
-                      placeholder="e.g. Aditi Sharma"
-                      className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-brand-subtle focus:ring-1 focus:ring-brand-gold focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-ink-primary mb-1">
-                      Mobile Number *
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={enquiryForm.mobile}
-                      onChange={(e) => setEnquiryForm({ ...enquiryForm, mobile: e.target.value })}
-                      placeholder="+91 88202 80744"
-                      className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-brand-subtle focus:ring-1 focus:ring-brand-gold focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-ink-primary mb-1">
-                    Enquiry Type
-                  </label>
-                  <select
-                    value={enquiryForm.type}
-                    onChange={(e) => setEnquiryForm({ ...enquiryForm, type: e.target.value })}
-                    className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-brand-subtle focus:ring-1 focus:ring-brand-gold focus:outline-none bg-white"
-                  >
-                    <option value="contact">General Inquiry / Customer Support</option>
-                    <option value="gifting">Festive & Corporate Gifting Quote</option>
-                    <option value="distributor">Distributor Application</option>
-                    <option value="wholesale">Wholesale Order</option>
-                    <option value="retailer">Retailer / Supermarket Supply</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-ink-primary mb-1">
-                    Message / Requirement *
-                  </label>
-                  <textarea
-                    rows={4}
-                    required
-                    value={enquiryForm.message}
-                    onChange={(e) => setEnquiryForm({ ...enquiryForm, message: e.target.value })}
-                    placeholder="Tell us about the products or quantities you need..."
-                    className="w-full px-3.5 py-2.5 text-xs rounded-lg border border-brand-subtle focus:ring-1 focus:ring-brand-gold focus:outline-none"
-                  />
-                </div>
-
-                <div className="text-center pt-2">
-                  <button
-                    type="submit"
-                    disabled={enquiryStatus.loading}
-                    className="inline-flex items-center gap-2 bg-brand-forest hover:bg-brand-forest-dark text-brand-cream text-xs font-semibold px-8 py-3 rounded-lg transition-all shadow-md active:scale-98 disabled:opacity-50"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                    <span>{enquiryStatus.loading ? 'Sending...' : 'Send Message'}</span>
-                  </button>
-                </div>
-              </form>
-            )}
           </div>
         </div>
       </section>
