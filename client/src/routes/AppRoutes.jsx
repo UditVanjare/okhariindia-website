@@ -43,7 +43,7 @@ const AdminHomeSections = lazy(() => import('../pages/admin/AdminHomeSections.js
 const StorefrontLayout = ({ children }) => {
   const { toastMessage } = useCart();
   return (
-    <div className="flex flex-col min-h-screen bg-brand-cream text-ink-primary">
+    <div className="flex flex-col min-h-screen bg-brand-cream text-ink-primary overflow-x-clip">
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer />

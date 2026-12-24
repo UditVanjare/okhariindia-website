@@ -17,15 +17,15 @@ export const BrandLogo = ({
 
   const sizeMap = {
     sm: {
-      word: 'text-xl',
-      tagline: 'text-[10px]',
+      word: 'text-lg sm:text-xl',
+      tagline: 'text-[9px] sm:text-[10px]',
     },
     md: {
-      word: 'text-[23px] sm:text-[27px]',
-      tagline: 'text-[10px] sm:text-[11px]',
+      word: 'text-[18px] sm:text-[26px]',
+      tagline: 'text-[9px] sm:text-[11px]',
     },
     lg: {
-      word: 'text-[28px] sm:text-[34px]',
+      word: 'text-[26px] sm:text-[34px]',
       tagline: 'text-xs',
     },
   };

@@ -39,24 +39,24 @@ export const TrustStrip = ({ className = '' }) => {
   ];
 
   return (
-    <div className={`bg-brand-cream-alt/70 border-y border-brand-subtle py-3.5 sm:py-4 ${className}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 text-center md:text-left">
+    <div className={`bg-brand-cream-alt/75 border-y border-brand-subtle py-2 sm:py-3 ${className}`}>
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex lg:grid lg:grid-cols-5 items-center lg:items-start gap-4 sm:gap-5 overflow-x-auto no-scrollbar">
           {pillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
               <div
                 key={idx}
-                className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left space-y-2 sm:space-y-0 sm:space-x-3"
+                className="flex items-center gap-2 sm:gap-2.5 shrink-0 lg:shrink"
               >
-                <div className="w-10 h-10 rounded-full bg-brand-forest/10 flex items-center justify-center text-brand-forest flex-shrink-0">
-                  <Icon className="w-5 h-5 text-brand-forest" />
+                <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-brand-forest/10 flex items-center justify-center text-brand-forest shrink-0">
+                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-forest" />
                 </div>
                 <div>
-                  <h4 className="text-xs sm:text-sm font-semibold text-brand-forest uppercase tracking-wider">
+                  <h4 className="text-[11px] sm:text-xs font-semibold text-brand-forest uppercase tracking-wide whitespace-nowrap lg:whitespace-normal leading-tight">
                     {pillar.title}
                   </h4>
-                  <p className="text-xs text-ink-secondary mt-0.5 leading-snug">
+                  <p className="hidden lg:block text-[11px] text-ink-secondary mt-0.5 leading-snug">
                     {pillar.desc}
                   </p>
                 </div>

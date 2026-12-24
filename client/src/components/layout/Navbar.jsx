@@ -95,26 +95,26 @@ export const Navbar = () => {
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${
           isScrolled
-            ? 'bg-brand-cream/95 backdrop-blur-md shadow-md py-3'
-            : 'bg-brand-cream py-4 border-b border-brand-subtle'
+            ? 'bg-brand-cream/95 backdrop-blur-md shadow-md py-2 sm:py-3'
+            : 'bg-brand-cream py-2.5 sm:py-4 border-b border-brand-subtle'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-2">
             {/* Mobile Menu Button */}
-            <div className="flex items-center lg:hidden">
+            <div className="flex items-center lg:hidden shrink-0">
               <button
                 type="button"
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="p-2 -ml-2 rounded-md text-brand-forest hover:bg-brand-cream-alt transition-colors"
+                className="p-1.5 -ml-1 rounded-md text-brand-forest hover:bg-brand-cream-alt transition-colors"
                 aria-label="Open navigation menu"
               >
-                <Menu className="w-6 h-6" />
+                <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
               </button>
             </div>
 
             {/* Left Cluster: Brand Logo, Search Bar, and Desktop Navigation */}
-            <div className="flex items-center gap-4 sm:gap-6 xl:gap-8 flex-1 mr-4">
+            <div className="flex items-center gap-3 sm:gap-6 xl:gap-8 min-w-0 lg:flex-1 lg:mr-4">
               {/* Brand Logo & Tagline */}
               <Link to="/" className="shrink-0 group py-0.5 block" aria-label="Okhariindia Home">
                 <BrandLogo variant="light" size="md" showTagline />
@@ -175,15 +175,15 @@ export const Navbar = () => {
             </div>
 
             {/* Header Right Actions */}
-            <div className="flex items-center space-x-2 sm:space-x-4 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-3 shrink-0">
               {/* Mobile Search Trigger (< sm) */}
               <button
                 type="button"
                 onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
-                className="sm:hidden p-2 rounded-full text-brand-forest hover:bg-brand-cream-alt transition-colors"
+                className="sm:hidden p-1.5 rounded-full text-brand-forest hover:bg-brand-cream-alt transition-colors"
                 aria-label="Toggle search"
               >
-                <Search className="w-5 h-5" />
+                <Search className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
 
               {/* User Account Menu when logged in, Login / Signup button when logged out */}
@@ -257,17 +257,17 @@ export const Navbar = () => {
                   )}
                 </div>
               ) : (
-                <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div className="flex items-center gap-1 sm:gap-2 shrink-0">
                   <Link
                     to="/login"
-                    className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-brand-forest/35 bg-white hover:bg-brand-cream-alt hover:border-brand-forest text-brand-forest text-[11px] sm:text-xs font-semibold transition-all shadow-2xs whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full border border-brand-forest/35 bg-white hover:bg-brand-cream-alt hover:border-brand-forest text-brand-forest text-[11px] sm:text-xs font-semibold transition-all shadow-2xs whitespace-nowrap"
                   >
                     <LogIn className="w-3.5 h-3.5 hidden sm:inline-block" aria-hidden="true" />
                     <span>Login</span>
                   </Link>
                   <Link
                     to="/register"
-                    className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-full bg-brand-forest hover:bg-brand-forest-dark text-brand-cream border border-brand-forest text-[11px] sm:text-xs font-bold transition-all shadow-xs hover:shadow-sm whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-brand-forest hover:bg-brand-forest-dark text-brand-cream border border-brand-forest text-[11px] sm:text-xs font-bold transition-all shadow-xs hover:shadow-sm whitespace-nowrap"
                   >
                     <UserPlus className="w-3.5 h-3.5 text-brand-gold hidden sm:inline-block" aria-hidden="true" />
                     <span>Sign Up</span>
@@ -278,18 +278,18 @@ export const Navbar = () => {
               {/* Clickable Cart with Name on Right side (navigates to full-screen /cart window) */}
               <Link
                 to="/cart"
-                className="relative inline-flex items-center gap-2 px-3 py-2 rounded-xl text-brand-forest hover:text-brand-gold hover:bg-brand-cream-alt transition-colors font-semibold text-sm group"
+                className="relative inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl text-brand-forest hover:text-brand-gold hover:bg-brand-cream-alt transition-colors font-semibold text-sm group shrink-0"
                 aria-label="View shopping cart"
               >
                 <div className="relative flex items-center justify-center">
                   <ShoppingBag className="w-5 h-5 group-hover:scale-110 transition-transform" />
                   {totalItems > 0 && (
-                    <span className="absolute -top-2 -right-2.5 bg-brand-gold text-white font-bold text-[10px] min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow-xs">
+                    <span className="absolute -top-2 -right-2 bg-brand-gold text-white font-bold text-[10px] min-w-[17px] h-[17px] px-1 rounded-full flex items-center justify-center shadow-xs">
                       {totalItems}
                     </span>
                   )}
                 </div>
-                <span className="font-semibold text-sm tracking-wide">
+                <span className="hidden sm:inline font-semibold text-sm tracking-wide">
                   Cart
                 </span>
               </Link>

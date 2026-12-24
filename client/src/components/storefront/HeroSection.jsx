@@ -54,7 +54,7 @@ export const HeroSection = ({ scrollToCategories }) => {
           handleClick(e);
         }
       }}
-      className="group relative w-full bg-[#182C1F] border-b border-brand-subtle cursor-pointer select-none overflow-hidden"
+      className="group relative w-full bg-brand-cream md:bg-[#182C1F] border-b border-brand-subtle cursor-pointer select-none overflow-hidden"
       aria-label="OKHARIINDIA - Featured Hero Banner"
       title={`Click to explore ${title}`}
     >

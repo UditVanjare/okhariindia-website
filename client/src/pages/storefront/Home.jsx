@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';
@@ -24,7 +24,39 @@ import InstagramReelCard from '../../components/storefront/InstagramReelCard.jsx
 import { ProductCardSkeleton } from '../../components/common/Skeleton.jsx';
 import HeroSection from '../../components/storefront/HeroSection.jsx';
 
+const WHY_OKHARI_PILLARS = [
+  {
+    num: '01',
+    title: 'Ancestral Stone Grinding',
+    desc: 'Unlike high-speed industrial mills that burn off fragile natural volatile oils, we slow-grind at low temperatures to lock in authentic aroma and medicinal goodness.',
+  },
+  {
+    num: '02',
+    title: 'Single-Origin Purity',
+    desc: 'Directly sourced from indigenous agro-climatic zones: Lakadong turmeric from Meghalaya, coriander from Rajasthan, cardamom from Kerala, and makhana from Bihar.',
+  },
+  {
+    num: '03',
+    title: 'Zero Chemical Adulteration',
+    desc: 'No artificial food coloring, no starch fillers, no MSG, and zero chemical preservatives. What you taste is 100% pure nature.',
+  },
+  {
+    num: '04',
+    title: 'Fair Native Partnerships',
+    desc: 'We empower family-run smallholder farming collectives across India with ethical, fair pricing that protects their traditional soil stewardship.',
+  },
+];
+
 export const Home = () => {
+  const [activePillarSlide, setActivePillarSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActivePillarSlide((prev) => (prev + 1) % WHY_OKHARI_PILLARS.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, []);
+
   // Fetch featured products
   const { data: productsData, isLoading: loadingProducts } = useQuery({
     queryKey: ['products', { featured: true }],
@@ -220,54 +252,58 @@ export const Home = () => {
             centered
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white p-5 rounded-xl border border-brand-subtle shadow-xs text-center space-y-2.5">
-              <div className="w-10 h-10 rounded-full bg-brand-forest/10 flex items-center justify-center text-brand-forest mx-auto">
-                <span className="font-serif text-lg font-bold">01</span>
-              </div>
-              <h3 className="font-serif text-base font-bold text-brand-forest">
-                Ancestral Stone Grinding
-              </h3>
-              <p className="text-xs text-ink-secondary leading-relaxed">
-                Unlike high-speed industrial mills that burn off fragile natural volatile oils, we slow-grind at low temperatures to lock in authentic aroma and medicinal goodness.
-              </p>
+          {/* Mobile Auto-Sliding Carousel (no user controls) */}
+          <div className="md:hidden overflow-hidden select-none pointer-events-none">
+            <div
+              className="flex transition-transform duration-700 ease-in-out"
+              style={{ transform: `translateX(-${activePillarSlide * 100}%)` }}
+            >
+              {WHY_OKHARI_PILLARS.map((item) => (
+                <div key={item.num} className="w-full shrink-0 px-0.5">
+                  <div className="bg-white p-5 rounded-xl border border-brand-subtle shadow-xs text-center space-y-2.5">
+                    <div className="w-10 h-10 rounded-full bg-brand-forest/10 flex items-center justify-center text-brand-forest mx-auto">
+                      <span className="font-serif text-lg font-bold">{item.num}</span>
+                    </div>
+                    <h3 className="font-serif text-base font-bold text-brand-forest">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-ink-secondary leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
             </div>
+            <div className="flex items-center justify-center gap-1.5 mt-3" aria-hidden="true">
+              {WHY_OKHARI_PILLARS.map((item, idx) => (
+                <span
+                  key={item.num}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    idx === activePillarSlide ? 'w-5 bg-brand-forest' : 'w-1.5 bg-brand-forest/25'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
 
-            <div className="bg-white p-5 rounded-xl border border-brand-subtle shadow-xs text-center space-y-2.5">
-              <div className="w-10 h-10 rounded-full bg-brand-forest/10 flex items-center justify-center text-brand-forest mx-auto">
-                <span className="font-serif text-lg font-bold">02</span>
+          {/* Desktop / Tablet Grid */}
+          <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {WHY_OKHARI_PILLARS.map((item) => (
+              <div
+                key={item.num}
+                className="bg-white p-5 rounded-xl border border-brand-subtle shadow-xs text-center space-y-2.5"
+              >
+                <div className="w-10 h-10 rounded-full bg-brand-forest/10 flex items-center justify-center text-brand-forest mx-auto">
+                  <span className="font-serif text-lg font-bold">{item.num}</span>
+                </div>
+                <h3 className="font-serif text-base font-bold text-brand-forest">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-ink-secondary leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
-              <h3 className="font-serif text-base font-bold text-brand-forest">
-                Single-Origin Purity
-              </h3>
-              <p className="text-xs text-ink-secondary leading-relaxed">
-                Directly sourced from indigenous agro-climatic zones: Lakadong turmeric from Meghalaya, coriander from Rajasthan, cardamom from Kerala, and makhana from Bihar.
-              </p>
-            </div>
-
-            <div className="bg-white p-5 rounded-xl border border-brand-subtle shadow-xs text-center space-y-2.5">
-              <div className="w-10 h-10 rounded-full bg-brand-forest/10 flex items-center justify-center text-brand-forest mx-auto">
-                <span className="font-serif text-lg font-bold">03</span>
-              </div>
-              <h3 className="font-serif text-base font-bold text-brand-forest">
-                Zero Chemical Adulteration
-              </h3>
-              <p className="text-xs text-ink-secondary leading-relaxed">
-                No artificial food coloring, no starch fillers, no MSG, and zero chemical preservatives. What you taste is 100% pure nature.
-              </p>
-            </div>
-
-            <div className="bg-white p-5 rounded-xl border border-brand-subtle shadow-xs text-center space-y-2.5">
-              <div className="w-10 h-10 rounded-full bg-brand-forest/10 flex items-center justify-center text-brand-forest mx-auto">
-                <span className="font-serif text-lg font-bold">04</span>
-              </div>
-              <h3 className="font-serif text-base font-bold text-brand-forest">
-                Fair Native Partnerships
-              </h3>
-              <p className="text-xs text-ink-secondary leading-relaxed">
-                We empower family-run smallholder farming collectives across India with ethical, fair pricing that protects their traditional soil stewardship.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
