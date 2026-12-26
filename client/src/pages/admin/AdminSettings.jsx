@@ -259,7 +259,7 @@ export const AdminSettings = () => {
                   ...formData,
                   hero: {
                     ...formData.hero,
-                    image: '/images/hero-default-2k.jpg',
+                    image: '/images/hero-banner-official.jpg',
                     title: 'Premium Indian Spices',
                     hindiTagline: 'From Farm To Home',
                     ctaPrimaryLabel: 'BUY NOW',
@@ -284,11 +284,11 @@ export const AdminSettings = () => {
             </div>
             <div className="w-full aspect-[4/1] bg-brand-cream border border-gray-200 rounded-xl overflow-hidden relative shadow-inner flex items-center justify-center">
               <img
-                src={formData.hero?.image || '/images/hero-default-2k.jpg'}
+                src={formData.hero?.image || '/images/hero-banner-official.jpg'}
                 alt="Hero Preview"
                 className="w-full h-full object-cover object-center"
                 onError={(e) => {
-                  e.currentTarget.src = '/images/hero-default-2k.jpg';
+                  e.currentTarget.src = '/images/hero-banner-official.jpg';
                 }}
               />
               {formData.hero?.overlayText && (
@@ -340,7 +340,7 @@ export const AdminSettings = () => {
                     hero: { ...formData.hero, image: e.target.value },
                   })
                 }
-                placeholder="https://res.cloudinary.com/... or /images/hero-default-2k.jpg"
+                placeholder="https://res.cloudinary.com/... or /images/hero-banner-official.jpg"
                 className="w-full p-2 rounded-lg border border-gray-200 focus:outline-none text-xs font-mono"
               />
             </div>

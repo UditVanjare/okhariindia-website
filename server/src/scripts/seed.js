@@ -43,7 +43,7 @@ export const seedDatabase = async (shouldClose = true) => {
           title: 'Premium Indian Spices',
           hindiTagline: 'From Farm To Home',
           subtitle: 'From Farm To Home',
-          image: '/images/hero-default-2k.jpg',
+          image: '/images/hero-banner-official.jpg',
           ctaPrimaryLabel: 'BUY NOW',
           ctaPrimaryLink: '/shop',
           ctaSecondaryLabel: 'Our Story',

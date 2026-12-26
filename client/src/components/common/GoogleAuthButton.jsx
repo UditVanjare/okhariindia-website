@@ -1,32 +1,92 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { fetchGoogleConfig } from '../../api/auth.js';
 
-const loadGoogleScript = () =>
-  new Promise((resolve, reject) => {
-    if (window.google?.accounts?.oauth2) {
-      resolve(window.google);
+const GSI_SCRIPT_SRC = 'https://accounts.google.com/gsi/client';
+let googleScriptPromise = null;
+
+const loadGoogleScript = () => {
+  if (typeof window === 'undefined') {
+    return Promise.reject(new Error('Google Sign-In is only available in the browser.'));
+  }
+
+  if (window.google?.accounts?.oauth2) {
+    return Promise.resolve(window.google);
+  }
+
+  if (googleScriptPromise) {
+    return googleScriptPromise;
+  }
+
+  googleScriptPromise = new Promise((resolve, reject) => {
+    let settled = false;
+    let pollId = null;
+    let timeoutId = null;
+
+    const cleanup = () => {
+      if (pollId) clearInterval(pollId);
+      if (timeoutId) clearTimeout(timeoutId);
+    };
+
+    const finishSuccess = () => {
+      if (settled) return;
+      if (window.google?.accounts?.oauth2) {
+        settled = true;
+        cleanup();
+        resolve(window.google);
+      }
+    };
+
+    const finishError = (message, staleScriptEl) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      googleScriptPromise = null;
+      if (staleScriptEl && staleScriptEl.parentNode) {
+        staleScriptEl.parentNode.removeChild(staleScriptEl);
+      }
+      reject(new Error(message));
+    };
+
+    let script = document.querySelector(`script[src="${GSI_SCRIPT_SRC}"]`);
+
+    // Poll briefly in case an existing <script> tag already fired 'load' before listener attachment
+    pollId = setInterval(() => {
+      if (window.google?.accounts?.oauth2) {
+        finishSuccess();
+      }
+    }, 50);
+
+    timeoutId = setTimeout(() => {
+      finishError('Google Sign-In timed out while loading. Please check your connection and try again.', script);
+    }, 8000);
+
+    if (script) {
+      script.addEventListener('load', finishSuccess, { once: true });
+      script.addEventListener(
+        'error',
+        () => finishError('Failed to load Google Sign-In. Please allow accounts.google.com.', script),
+        { once: true }
+      );
       return;
     }
 
-    const existing = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
-    if (existing) {
-      existing.addEventListener('load', () => resolve(window.google), { once: true });
-      existing.addEventListener('error', () => reject(new Error('Failed to load Google Sign-In')), {
-        once: true,
-      });
-      return;
-    }
-
-    const script = document.createElement('script');
-    script.src = 'https://accounts.google.com/gsi/client';
+    script = document.createElement('script');
+    script.src = GSI_SCRIPT_SRC;
     script.async = true;
     script.defer = true;
-    script.onload = () => resolve(window.google);
-    script.onerror = () => reject(new Error('Failed to load Google Sign-In'));
+    script.addEventListener('load', finishSuccess, { once: true });
+    script.addEventListener(
+      'error',
+      () => finishError('Failed to load Google Sign-In. Please allow accounts.google.com.', script),
+      { once: true }
+    );
     document.head.appendChild(script);
   });
+
+  return googleScriptPromise;
+};
 
 export const GoogleAuthButton = ({
   label = 'Continue with Google',
@@ -38,21 +98,114 @@ export const GoogleAuthButton = ({
   const [clientId, setClientId] = useState(import.meta.env.VITE_GOOGLE_CLIENT_ID || '');
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    if (clientId) return;
-    fetchGoogleConfig()
-      .then((res) => {
-        if (res?.data?.clientId) {
-          setClientId(res.data.clientId);
+  const tokenClientRef = useRef(null);
+  const tokenClientIdRef = useRef('');
+  const onSuccessRef = useRef(onSuccess);
+  const onErrorRef = useRef(onError);
+  const loginWithGoogleRef = useRef(loginWithGoogle);
+
+  onSuccessRef.current = onSuccess;
+  onErrorRef.current = onError;
+  loginWithGoogleRef.current = loginWithGoogle;
+
+  const getOrCreateTokenClient = useCallback((resolvedClientId) => {
+    if (!resolvedClientId || !window.google?.accounts?.oauth2) {
+      return null;
+    }
+
+    if (tokenClientRef.current && tokenClientIdRef.current === resolvedClientId) {
+      return tokenClientRef.current;
+    }
+
+    tokenClientRef.current = window.google.accounts.oauth2.initTokenClient({
+      client_id: resolvedClientId,
+      scope: 'openid email profile',
+      callback: async (tokenResponse) => {
+        if (tokenResponse?.error || !tokenResponse?.access_token) {
+          setLoading(false);
+          if (tokenResponse?.error !== 'access_denied') {
+            onErrorRef.current?.('Google sign-in could not be completed. Please try again.');
+          }
+          return;
         }
-      })
-      .catch(() => {});
-  }, [clientId]);
+
+        try {
+          const res = await loginWithGoogleRef.current({ accessToken: tokenResponse.access_token });
+          setLoading(false);
+          onSuccessRef.current?.(res?.data);
+        } catch (err) {
+          setLoading(false);
+          onErrorRef.current?.(err.message || 'Google sign-in failed.');
+        }
+      },
+      error_callback: (err) => {
+        setLoading(false);
+        if (err?.type === 'popup_closed') {
+          return;
+        }
+        if (err?.type === 'popup_failed_to_open') {
+          onErrorRef.current?.(
+            'Google sign-in popup was blocked by your browser. Please allow popups for this site and try again.'
+          );
+          return;
+        }
+        onErrorRef.current?.(err?.message || 'Unable to open Google Sign-In. Please try again.');
+      },
+    });
+    tokenClientIdRef.current = resolvedClientId;
+    return tokenClientRef.current;
+  }, []);
+
+  // Preload Google Identity Services SDK + backend Google Client ID immediately on mount
+  // so clicking the button triggers requestAccessToken() synchronously within the user gesture.
+  useEffect(() => {
+    let cancelled = false;
+
+    const preload = async () => {
+      const scriptPromise = loadGoogleScript().catch(() => null);
+      let resolvedClientId = clientId;
+
+      if (!resolvedClientId) {
+        const res = await fetchGoogleConfig().catch(() => null);
+        resolvedClientId = res?.data?.clientId || '';
+        if (!cancelled && resolvedClientId) {
+          setClientId(resolvedClientId);
+        }
+      }
+
+      await scriptPromise;
+      if (!cancelled && resolvedClientId && window.google?.accounts?.oauth2) {
+        getOrCreateTokenClient(resolvedClientId);
+      }
+    };
+
+    preload();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [clientId, getOrCreateTokenClient]);
 
   const handleClick = async () => {
-    if (onError) onError('');
-    setLoading(true);
+    onErrorRef.current?.('');
 
+    // Fast synchronous path: preserves browser user-activation so OAuth popup is never blocked.
+    if (clientId && window.google?.accounts?.oauth2) {
+      const syncClient = getOrCreateTokenClient(clientId);
+      if (syncClient) {
+        setLoading(true);
+        try {
+          syncClient.requestAccessToken({ prompt: 'select_account' });
+        } catch (err) {
+          setLoading(false);
+          onErrorRef.current?.(err.message || 'Unable to start Google Sign-In.');
+        }
+        return;
+      }
+    }
+
+    // Async fallback if user clicked before mount preload completed
+    setLoading(true);
     try {
       let resolvedClientId = clientId;
       if (!resolvedClientId) {
@@ -68,40 +221,15 @@ export const GoogleAuthButton = ({
       }
 
       await loadGoogleScript();
-      if (!window.google?.accounts?.oauth2) {
+      const tokenClient = getOrCreateTokenClient(resolvedClientId);
+      if (!tokenClient) {
         throw new Error('Google Sign-In SDK unavailable. Please allow accounts.google.com.');
       }
-
-      const tokenClient = window.google.accounts.oauth2.initTokenClient({
-        client_id: resolvedClientId,
-        scope: 'openid email profile',
-        callback: async (tokenResponse) => {
-          if (tokenResponse?.error || !tokenResponse?.access_token) {
-            setLoading(false);
-            if (onError && tokenResponse?.error !== 'access_denied') {
-              onError('Google sign-in could not be completed. Please try again.');
-            }
-            return;
-          }
-
-          try {
-            const res = await loginWithGoogle({ accessToken: tokenResponse.access_token });
-            setLoading(false);
-            if (onSuccess) onSuccess(res?.data);
-          } catch (err) {
-            setLoading(false);
-            if (onError) onError(err.message || 'Google sign-in failed.');
-          }
-        },
-        error_callback: () => {
-          setLoading(false);
-        },
-      });
 
       tokenClient.requestAccessToken({ prompt: 'select_account' });
     } catch (err) {
       setLoading(false);
-      if (onError) onError(err.message || 'Unable to start Google Sign-In.');
+      onErrorRef.current?.(err.message || 'Unable to start Google Sign-In.');
     }
   };
 

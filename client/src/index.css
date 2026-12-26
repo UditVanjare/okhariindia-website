@@ -64,10 +64,36 @@
   background: #1B3B2B;
 }
 
+/* Modal dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(2px);
+}
+
 /* Print Invoice Styling */
 @media print {
   body * {
     visibility: hidden;
+  }
+  dialog.printable-dialog {
+    position: static !important;
+    max-width: none !important;
+    max-height: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  dialog.printable-dialog::backdrop {
+    display: none !important;
   }
   .printable-invoice, .printable-invoice * {
     visibility: visible;

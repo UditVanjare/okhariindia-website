@@ -45,3 +45,12 @@ export const updateTrackingSchema = z.object({
   url: z.string().optional(),
 });
 
+export const cancelRequestSchema = z.object({
+  reason: z.string().trim().min(3, 'Please provide a cancellation reason').max(500),
+});
+
+export const reviewCancellationSchema = z.object({
+  action: z.enum(['approve', 'reject']),
+  adminResponse: z.string().trim().max(500).optional().default(''),
+});
+

@@ -16,3 +16,15 @@ export const fetchOrderById = (id) => {
   return api.get(`/orders/${id}`);
 };
 
+export const retryOrderPayment = (id) => {
+  return api.post(`/orders/${id}/retry-payment`);
+};
+
+export const cancelUnpaidOrder = (id) => {
+  return api.post(`/orders/${id}/cancel`);
+};
+
+export const requestOrderCancellation = (id, reason) => {
+  return api.post(`/orders/${id}/cancel-request`, { reason });
+};
+

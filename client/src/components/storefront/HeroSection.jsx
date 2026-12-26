@@ -18,7 +18,7 @@ export const HeroSection = ({ scrollToCategories }) => {
   const hero = settings?.hero || {};
 
   // Default to official user-selected hero banner
-  const heroImage = hero.image || '/images/hero-default-2k.jpg';
+  const heroImage = hero.image || '/images/hero-banner-official.jpg';
   const title = hero.title || 'Premium Indian Spices';
   const hindiTagline = hero.hindiTagline || 'From Farm To Home';
   const ctaLabel = hero.ctaPrimaryLabel || 'BUY NOW';
@@ -66,7 +66,7 @@ export const HeroSection = ({ scrollToCategories }) => {
           className="w-full h-auto max-h-[380px] sm:max-h-[420px] md:max-h-[460px] lg:max-h-[500px] object-cover md:object-contain mx-auto block group-hover:scale-[1.004] transition-transform duration-500 ease-out select-none"
           loading="eager"
           onError={(e) => {
-            e.currentTarget.src = '/images/hero-default-2k.jpg';
+            e.currentTarget.src = '/images/hero-banner-official.jpg';
           }}
         />
 

@@ -74,6 +74,19 @@ const orderSchema = new mongoose.Schema(
       url: { type: String, default: '' },
     },
     adminNotes: { type: String, default: '' },
+    cancelledAt: { type: Date },
+    cancelReason: { type: String, default: '' },
+    cancellationRequest: {
+      status: {
+        type: String,
+        enum: ['none', 'pending', 'approved', 'rejected'],
+        default: 'none',
+      },
+      reason: { type: String, default: '' },
+      requestedAt: { type: Date },
+      reviewedAt: { type: Date },
+      adminResponse: { type: String, default: '' },
+    },
     statusHistory: [
       {
         status: { type: String, required: true },

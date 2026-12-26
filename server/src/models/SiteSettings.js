@@ -25,7 +25,7 @@ const siteSettingsSchema = new mongoose.Schema(
       },
       image: {
         type: String,
-        default: '/images/hero-default-2k.jpg',
+        default: '/images/hero-banner-official.jpg',
       },
       eventName: {
         type: String,

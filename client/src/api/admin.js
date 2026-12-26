@@ -19,6 +19,8 @@ export const deleteAdminCategory = (id) => api.delete(`/admin/categories/${id}`)
 export const fetchAdminOrders = (params) => api.get('/admin/orders', { params });
 export const updateAdminOrderStatus = (id, data) => api.patch(`/admin/orders/${id}/status`, data);
 export const updateAdminOrderTracking = (id, data) => api.patch(`/admin/orders/${id}/tracking`, data);
+export const reviewAdminOrderCancellation = (id, data) =>
+  api.patch(`/admin/orders/${id}/cancel-review`, data);
 
 // Enquiries
 export const fetchAdminEnquiries = (params) => api.get('/admin/enquiries', { params });

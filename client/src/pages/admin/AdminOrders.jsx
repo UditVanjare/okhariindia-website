@@ -15,6 +15,7 @@ import {
   fetchAdminOrders,
   updateAdminOrderStatus,
   updateAdminOrderTracking,
+  reviewAdminOrderCancellation,
 } from '../../api/admin.js';
 import { formatCurrency } from '../../utils/formatCurrency.js';
 import Skeleton from '../../components/common/Skeleton.jsx';
@@ -26,12 +27,16 @@ export const AdminOrders = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedOrder, setSelectedOrder] = useState(null);
   const [trackingForm, setTrackingForm] = useState({ courier: '', number: '', url: '' });
+  const [adminCancelNote, setAdminCancelNote] = useState('');
+
+  const isCancelTab = statusFilter === 'cancel_requests';
 
   const { data, isLoading } = useQuery({
     queryKey: ['adminOrders', { status: statusFilter, q: searchQuery }],
     queryFn: () =>
       fetchAdminOrders({
-        status: statusFilter !== 'all' ? statusFilter : undefined,
+        status: statusFilter !== 'all' && !isCancelTab ? statusFilter : undefined,
+        cancellationStatus: isCancelTab ? 'pending' : undefined,
         q: searchQuery || undefined,
       }),
   });
@@ -42,6 +47,18 @@ export const AdminOrders = () => {
     mutationFn: ({ id, status, adminNotes }) => updateAdminOrderStatus(id, { status, adminNotes }),
     onSuccess: (res) => {
       queryClient.invalidateQueries(['adminOrders']);
+      if (selectedOrder && res?.data) {
+        setSelectedOrder(res.data);
+      }
+    },
+  });
+
+  const cancelReviewMutation = useMutation({
+    mutationFn: ({ id, action, adminResponse }) =>
+      reviewAdminOrderCancellation(id, { action, adminResponse }),
+    onSuccess: (res) => {
+      queryClient.invalidateQueries(['adminOrders']);
+      setAdminCancelNote('');
       if (selectedOrder && res?.data) {
         setSelectedOrder(res.data);
       }
@@ -76,10 +93,12 @@ export const AdminOrders = () => {
 
   const statuses = [
     { id: 'all', label: 'All Orders' },
+    { id: 'pending_payment', label: 'Payment Pending' },
     { id: 'placed', label: 'Placed (New)' },
     { id: 'packed', label: 'Packed' },
     { id: 'shipped', label: 'In Transit' },
     { id: 'delivered', label: 'Delivered' },
+    { id: 'cancel_requests', label: 'Cancel Requests' },
     { id: 'cancelled', label: 'Cancelled' },
   ];
 
@@ -190,9 +209,17 @@ export const AdminOrders = () => {
                       </td>
 
                       <td className="py-3 px-4">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
-                          {ord.status}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+                            {ord.status}
+                          </span>
+                          {ord.cancellationRequest?.status === 'pending' &&
+                            ord.status !== 'cancelled' && (
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded">
+                                Cancel Req
+                              </span>
+                            )}
+                        </div>
                       </td>
 
                       <td className="py-3 px-4 text-right">
@@ -200,6 +227,7 @@ export const AdminOrders = () => {
                           type="button"
                           onClick={() => {
                             setSelectedOrder(ord);
+                            setAdminCancelNote(ord.cancellationRequest?.adminResponse || '');
                             setTrackingForm({
                               courier: ord.tracking?.courier || 'BlueDart Express',
                               number: ord.tracking?.number || '',
@@ -291,6 +319,74 @@ export const AdminOrders = () => {
                     </select>
                   </div>
                 </div>
+
+                {/* Customer Cancellation Request Review */}
+                {selectedOrder.cancellationRequest?.status &&
+                  selectedOrder.cancellationRequest.status !== 'none' && (
+                    <div
+                      className={`p-4 rounded-xl border space-y-2.5 no-print ${
+                        selectedOrder.cancellationRequest.status === 'pending'
+                          ? 'bg-amber-50 border-amber-300'
+                          : 'bg-gray-50 border-gray-200'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <strong className="text-xs font-bold text-gray-900">
+                          Customer Cancellation Request ({selectedOrder.cancellationRequest.status.toUpperCase()})
+                        </strong>
+                        {selectedOrder.cancellationRequest.requestedAt && (
+                          <span className="text-[11px] text-gray-500">
+                            {new Date(selectedOrder.cancellationRequest.requestedAt).toLocaleString('en-IN')}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-gray-700">
+                        <strong>Reason:</strong> {selectedOrder.cancellationRequest.reason}
+                      </p>
+
+                      {selectedOrder.cancellationRequest.status === 'pending' && (
+                        <div className="space-y-2 pt-1">
+                          <input
+                            type="text"
+                            value={adminCancelNote}
+                            onChange={(e) => setAdminCancelNote(e.target.value)}
+                            placeholder="Optional note to customer (e.g. refund or dispatch status)..."
+                            className="w-full p-2 rounded-lg border border-amber-200 bg-white text-xs"
+                          />
+                          <div className="flex flex-wrap gap-2">
+                            <button
+                              type="button"
+                              disabled={cancelReviewMutation.isPending}
+                              onClick={() =>
+                                cancelReviewMutation.mutate({
+                                  id: selectedOrder._id,
+                                  action: 'approve',
+                                  adminResponse: adminCancelNote,
+                                })
+                              }
+                              className="px-3.5 py-1.5 rounded-lg bg-red-600 text-white font-semibold text-xs hover:bg-red-700 disabled:opacity-60 cursor-pointer"
+                            >
+                              Approve & Cancel Order
+                            </button>
+                            <button
+                              type="button"
+                              disabled={cancelReviewMutation.isPending}
+                              onClick={() =>
+                                cancelReviewMutation.mutate({
+                                  id: selectedOrder._id,
+                                  action: 'reject',
+                                  adminResponse: adminCancelNote,
+                                })
+                              }
+                              className="px-3.5 py-1.5 rounded-lg bg-white border border-gray-300 text-gray-700 font-semibold text-xs hover:bg-gray-100 disabled:opacity-60 cursor-pointer"
+                            >
+                              Decline Request
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                 {/* Shipping & Customer Details */}
                 <div className="grid grid-cols-2 gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200">

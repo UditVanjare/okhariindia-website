@@ -4,7 +4,7 @@ import { Order } from '../models/Order.js';
 import { SiteSettings } from '../models/SiteSettings.js';
 import { generateOrderNumber } from '../utils/orderNumber.js';
 import { AppError } from '../utils/AppError.js';
-import { ENV } from '../config/env.js';
+import { createGatewayOrder } from './paymentService.js';
 
 export const createOrder = async ({ items, customer, shippingAddress, paymentMethod, userId = null }) => {
   // 1. Fetch site settings for delivery and threshold rules
@@ -129,15 +129,12 @@ export const createOrder = async ({ items, customer, shippingAddress, paymentMet
 
     let razorpayOrder = null;
     if (paymentMethod === 'razorpay') {
-      const mockRzpOrderId = `order_rzp_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
-      orderData.payment.razorpayOrderId = mockRzpOrderId;
-      razorpayOrder = {
-        id: mockRzpOrderId,
+      razorpayOrder = await createGatewayOrder({
         amount: total,
         currency: 'INR',
         receipt: orderNumber,
-        key: ENV.RAZORPAY_KEY_ID,
-      };
+      });
+      orderData.payment.razorpayOrderId = razorpayOrder.id;
     }
 
     const createdOrder = useTxn
@@ -160,5 +157,133 @@ export const createOrder = async ({ items, customer, shippingAddress, paymentMet
     }
     throw error;
   }
+};
+
+export const restoreOrderStock = async (order, session = null) => {
+  if (!order?.items?.length) return;
+  for (const item of order.items) {
+    const query = {
+      _id: item.product,
+      'variants.sku': item.sku,
+    };
+    const update = {
+      $inc: { 'variants.$.stock': item.qty },
+    };
+    if (session) {
+      await Product.updateOne(query, update, { session });
+    } else {
+      await Product.updateOne(query, update);
+    }
+  }
+};
+
+const findOwnedOrder = async ({ orderId, userId, isAdmin = false }) => {
+  let query = {};
+  if (orderId.startsWith('OKH-')) {
+    query.orderNumber = orderId;
+  } else if (orderId.match(/^[0-9a-fA-F]{24}$/)) {
+    query._id = orderId;
+  } else {
+    throw new AppError('Invalid order identifier', 400);
+  }
+
+  const order = await Order.findOne(query);
+  if (!order) {
+    throw new AppError('Order not found', 404);
+  }
+
+  if (!isAdmin) {
+    if (!order.user || order.user.toString() !== userId.toString()) {
+      throw new AppError('Unauthorized to modify this order', 403);
+    }
+  }
+
+  return order;
+};
+
+export const initiateOrderPaymentRetry = async ({ orderId, userId, isAdmin = false }) => {
+  const order = await findOwnedOrder({ orderId, userId, isAdmin });
+
+  if (order.payment?.method === 'cod') {
+    throw new AppError('Cash on Delivery orders are paid on delivery.', 400);
+  }
+  if (order.payment?.status === 'paid') {
+    throw new AppError('Payment for this order is already completed.', 400);
+  }
+  if (['cancelled', 'refunded', 'delivered'].includes(order.status)) {
+    throw new AppError(`Cannot complete payment for a ${order.status} order.`, 400);
+  }
+
+  const razorpayOrder = await createGatewayOrder({
+    amount: order.total,
+    currency: 'INR',
+    receipt: order.orderNumber,
+  });
+
+  order.payment.razorpayOrderId = razorpayOrder.id;
+  await order.save();
+
+  return { order, razorpayOrder };
+};
+
+export const cancelUnpaidOrder = async ({ orderId, userId, isAdmin = false }) => {
+  const order = await findOwnedOrder({ orderId, userId, isAdmin });
+
+  if (order.payment?.method === 'cod') {
+    throw new AppError('COD orders cannot be cancelled directly. Please apply for cancellation.', 400);
+  }
+  if (order.payment?.status === 'paid') {
+    throw new AppError('Paid orders require an admin review. Please apply for cancellation.', 400);
+  }
+  if (order.status !== 'pending_payment') {
+    throw new AppError('Direct cancellation is only allowed while payment is pending.', 400);
+  }
+
+  order.status = 'cancelled';
+  order.cancelledAt = new Date();
+  order.cancelReason = 'Cancelled directly by customer while payment pending';
+  order.statusHistory.push({
+    status: 'cancelled',
+    at: new Date(),
+    by: order.customer?.email || 'customer',
+  });
+
+  await restoreOrderStock(order);
+  await order.save();
+
+  return order;
+};
+
+export const requestOrderCancellation = async ({ orderId, userId, reason, isAdmin = false }) => {
+  const order = await findOwnedOrder({ orderId, userId, isAdmin });
+
+  if (
+    order.status === 'pending_payment' &&
+    order.payment?.method !== 'cod' &&
+    order.payment?.status !== 'paid'
+  ) {
+    throw new AppError('Orders with pending online payment can be cancelled directly.', 400);
+  }
+  if (['cancelled', 'refunded', 'delivered'].includes(order.status)) {
+    throw new AppError(`Cancellation cannot be requested for a ${order.status} order.`, 400);
+  }
+  if (order.cancellationRequest?.status === 'pending') {
+    throw new AppError('A cancellation request is already pending for this order.', 400);
+  }
+
+  order.cancellationRequest = {
+    status: 'pending',
+    reason: reason.trim(),
+    requestedAt: new Date(),
+    adminResponse: '',
+  };
+  order.statusHistory.push({
+    status: 'cancellation_requested',
+    at: new Date(),
+    by: order.customer?.email || 'customer',
+  });
+
+  await order.save();
+  return order;
 };
 

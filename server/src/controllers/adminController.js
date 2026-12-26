@@ -7,6 +7,7 @@ import { AppError } from '../utils/AppError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { ENV } from '../config/env.js';
 import { isCloudinaryConfigured, uploadBufferToCloudinary } from '../config/cloudinary.js';
+import { restoreOrderStock } from '../services/orderService.js';
 
 // --- Dashboard Stats ---
 export const getDashboardStats = asyncHandler(async (req, res) => {
@@ -234,11 +235,14 @@ export const deleteCategory = asyncHandler(async (req, res, next) => {
 
 // --- Orders Management ---
 export const getAdminOrders = asyncHandler(async (req, res) => {
-  const { status, q } = req.query;
+  const { status, q, cancellationStatus } = req.query;
   const query = {};
 
   if (status && status !== 'all') {
     query.status = status;
+  }
+  if (cancellationStatus && cancellationStatus !== 'all') {
+    query['cancellationRequest.status'] = cancellationStatus;
   }
   if (q && q.trim()) {
     query.$or = [
@@ -263,9 +267,15 @@ export const updateOrderStatus = asyncHandler(async (req, res, next) => {
     return next(new AppError('Order not found', 404));
   }
 
+  const prevStatus = order.status;
   order.status = status;
   if (adminNotes !== undefined) {
     order.adminNotes = adminNotes;
+  }
+
+  if (status === 'cancelled' && prevStatus !== 'cancelled' && prevStatus !== 'refunded') {
+    await restoreOrderStock(order);
+    order.cancelledAt = new Date();
   }
 
   order.statusHistory.push({
@@ -278,6 +288,51 @@ export const updateOrderStatus = asyncHandler(async (req, res, next) => {
   res.status(200).json({
     success: true,
     data: order,
+  });
+});
+
+export const reviewCancellationRequest = asyncHandler(async (req, res, next) => {
+  const { action, adminResponse } = req.body;
+  const order = await Order.findById(req.params.id);
+  if (!order) {
+    return next(new AppError('Order not found', 404));
+  }
+
+  if (order.cancellationRequest?.status !== 'pending') {
+    return next(new AppError('No pending cancellation request found for this order.', 400));
+  }
+
+  const adminActor = req.user?.email || 'admin';
+  order.cancellationRequest.reviewedAt = new Date();
+  order.cancellationRequest.adminResponse = adminResponse || '';
+
+  if (action === 'approve') {
+    if (order.status !== 'cancelled' && order.status !== 'refunded') {
+      await restoreOrderStock(order);
+    }
+    order.cancellationRequest.status = 'approved';
+    order.status = 'cancelled';
+    order.cancelledAt = new Date();
+    order.cancelReason = order.cancellationRequest.reason || 'Cancellation approved by admin';
+    order.statusHistory.push({
+      status: 'cancelled',
+      at: new Date(),
+      by: adminActor,
+    });
+  } else {
+    order.cancellationRequest.status = 'rejected';
+    order.statusHistory.push({
+      status: 'cancellation_rejected',
+      at: new Date(),
+      by: adminActor,
+    });
+  }
+
+  await order.save();
+  res.status(200).json({
+    success: true,
+    data: order,
+    message: action === 'approve' ? 'Cancellation approved and order cancelled.' : 'Cancellation request declined.',
   });
 });
 

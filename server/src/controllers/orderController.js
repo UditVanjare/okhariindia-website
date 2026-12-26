@@ -1,5 +1,10 @@
 import { Order } from '../models/Order.js';
-import { createOrder } from '../services/orderService.js';
+import {
+  createOrder,
+  initiateOrderPaymentRetry,
+  cancelUnpaidOrder,
+  requestOrderCancellation,
+} from '../services/orderService.js';
 import { verifyRazorpaySignature } from '../services/paymentService.js';
 import { sendOrderConfirmationEmail } from '../services/emailService.js';
 import { AppError } from '../utils/AppError.js';
@@ -51,6 +56,7 @@ export const verifyPayment = asyncHandler(async (req, res, next) => {
   }
 
   order.payment.status = 'paid';
+  order.payment.razorpayOrderId = razorpayOrderId || order.payment.razorpayOrderId;
   order.payment.razorpayPaymentId = razorpayPaymentId;
   order.payment.paidAt = new Date();
   order.status = 'placed';
@@ -108,6 +114,48 @@ export const getOrderById = asyncHandler(async (req, res, next) => {
   res.status(200).json({
     success: true,
     data: order,
+  });
+});
+
+export const retryPayment = asyncHandler(async (req, res) => {
+  const result = await initiateOrderPaymentRetry({
+    orderId: req.params.id,
+    userId: req.user._id,
+    isAdmin: req.user?.role === 'admin',
+  });
+
+  res.status(200).json({
+    success: true,
+    data: result,
+  });
+});
+
+export const cancelDirectOrder = asyncHandler(async (req, res) => {
+  const order = await cancelUnpaidOrder({
+    orderId: req.params.id,
+    userId: req.user._id,
+    isAdmin: req.user?.role === 'admin',
+  });
+
+  res.status(200).json({
+    success: true,
+    data: order,
+    message: 'Order cancelled and reserved stock released.',
+  });
+});
+
+export const applyForCancellation = asyncHandler(async (req, res) => {
+  const order = await requestOrderCancellation({
+    orderId: req.params.id,
+    userId: req.user._id,
+    reason: req.body.reason,
+    isAdmin: req.user?.role === 'admin',
+  });
+
+  res.status(200).json({
+    success: true,
+    data: order,
+    message: 'Cancellation request submitted for admin review.',
   });
 });
 

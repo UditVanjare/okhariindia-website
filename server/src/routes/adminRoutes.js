@@ -12,6 +12,7 @@ import {
   getAdminOrders,
   updateOrderStatus,
   updateOrderTracking,
+  reviewCancellationRequest,
   getAdminEnquiries,
   updateEnquiryStatus,
   updateSettings,
@@ -22,7 +23,11 @@ import { requireAuth } from '../middlewares/auth.js';
 import { requireAdmin } from '../middlewares/requireAdmin.js';
 import { upload, uploadVideoMiddleware } from '../middlewares/upload.js';
 import { validate } from '../middlewares/validate.js';
-import { updateOrderStatusSchema, updateTrackingSchema } from '../validators/orderValidator.js';
+import {
+  updateOrderStatusSchema,
+  updateTrackingSchema,
+  reviewCancellationSchema,
+} from '../validators/orderValidator.js';
 
 const router = express.Router();
 
@@ -48,6 +53,7 @@ router.delete('/categories/:id', deleteCategory);
 router.get('/orders', getAdminOrders);
 router.patch('/orders/:id/status', validate(updateOrderStatusSchema), updateOrderStatus);
 router.patch('/orders/:id/tracking', validate(updateTrackingSchema), updateOrderTracking);
+router.patch('/orders/:id/cancel-review', validate(reviewCancellationSchema), reviewCancellationRequest);
 
 // Enquiries
 router.get('/enquiries', getAdminEnquiries);

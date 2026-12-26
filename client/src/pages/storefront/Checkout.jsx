@@ -137,8 +137,8 @@ export const Checkout = () => {
           // Razorpay flow
           const rzpOrder = res.data.razorpayOrder;
 
-          // If Razorpay SDK is loaded on window
-          if (window.Razorpay && rzpOrder) {
+          // If Razorpay SDK is loaded with a real gateway order
+          if (window.Razorpay && rzpOrder && !rzpOrder.isTestMock) {
             const options = {
               key: rzpOrder.key || 'rzp_test_placeholder',
               amount: rzpOrder.amount,
